@@ -20,16 +20,10 @@ import type { Course } from '../../types/models';
 import { idOf } from '../../utils/entity';
 import { semesterSortKey } from '../../utils/grade';
 import { toast } from '../../utils/toast';
+import { normalizeSearch } from '../../utils/text';
 
 type Nav = NativeStackNavigationProp<AppStackParamList>;
 
-function normalize(text: string) {
-  return text
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .replace(/đ/gi, 'd')
-    .toLowerCase();
-}
 
 export function CoursesScreen() {
   const navigation = useNavigation<Nav>();
@@ -69,9 +63,9 @@ export function CoursesScreen() {
   );
 
   const filtered = useMemo(() => {
-    const q = normalize(search.trim());
+    const q = normalizeSearch(search.trim());
     return courses.filter(c => {
-      const matchSearch = !q || normalize(`${c.courseName} ${c.courseCode}`).includes(q);
+      const matchSearch = !q || normalizeSearch(`${c.courseName} ${c.courseCode}`).includes(q);
       const matchSemester = semester === 'all' || c.semester === semester;
       return matchSearch && matchSemester;
     });
