@@ -162,3 +162,15 @@ export function shortSemester(semester: string): string {
 export function average(values: number[]): number | null {
   return values.length ? values.reduce((a, b) => a + b, 0) / values.length : null;
 }
+
+/**
+ * Điểm chuyên cần — cùng công thức `calculateAttendanceScore` của backend:
+ * 10 − 1 × vắng không phép − 0,5 × (đi muộn + nghỉ có phép), không âm.
+ */
+export function attendanceScore(summary: { absent: number; late: number; excused: number } | null | undefined) {
+  if (!summary) {
+    return 10;
+  }
+  const score = 10 - summary.absent - 0.5 * (summary.late + summary.excused);
+  return score < 0 ? 0 : score;
+}
