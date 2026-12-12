@@ -12,7 +12,8 @@ import type {
 export interface AssignmentPayload {
   title: string;
   description?: string;
-  dueDate: string; // ISO
+  /** ISO. Khi sửa: bỏ trống nếu không đổi hạn (backend chỉ kiểm tra hạn trong tương lai khi có gửi). */
+  dueDate?: string;
   maxScore: number;
   file?: PickedFile | null;
 }
@@ -21,7 +22,9 @@ function toAssignmentForm(payload: AssignmentPayload) {
   const form = new FormData();
   form.append('title', payload.title.trim());
   form.append('description', (payload.description ?? '').trim());
-  form.append('dueDate', payload.dueDate);
+  if (payload.dueDate) {
+    form.append('dueDate', payload.dueDate);
+  }
   form.append('maxScore', String(payload.maxScore));
   if (payload.file) {
     appendFile(form, 'file', payload.file);

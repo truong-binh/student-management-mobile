@@ -127,7 +127,8 @@ export type CourseFormValues = z.input<typeof courseSchema>;
 export const assignmentSchema = z.object({
   title: z.string().trim().min(1, 'Vui lòng nhập tiêu đề').max(200, 'Tiêu đề tối đa 200 ký tự'),
   description: z.string().trim().max(5000, 'Mô tả quá dài').optional(),
-  maxScore: numberField('Điểm tối đa', 0.1, 10),
+  // Backend: 0 < maxScore ≤ 100 (mặc định 10).
+  maxScore: numberField('Điểm tối đa', 0, 100).refine(v => v > 0, 'Điểm tối đa phải lớn hơn 0'),
   dueDate: z
     .date({ error: 'Vui lòng chọn hạn nộp' })
     .refine(d => d.getTime() > Date.now(), 'Hạn nộp phải là thời điểm trong tương lai'),
