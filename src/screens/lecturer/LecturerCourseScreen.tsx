@@ -1,10 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { ScrollView, StyleSheet } from 'react-native';
 import { useQueryClient } from '@tanstack/react-query';
-import { SquarePen } from 'lucide-react-native';
 import { CourseHeader } from '../../components/course/CourseHeader';
 import { Segmented } from '../../components/ui/Controls';
-import { IconButton, Screen } from '../../components/ui/Layout';
+import { Screen } from '../../components/ui/Layout';
 import { ErrorState, LoadingView } from '../../components/ui/States';
 import { useCourse } from '../../hooks/queries';
 import type { AppScreenProps, LecturerCourseTab } from '../../navigation/types';
@@ -38,14 +37,9 @@ export function LecturerCourseScreen({ route, navigation }: AppScreenProps<'Lect
 
   useEffect(() => {
     if (course.data) {
-      navigation.setOptions({
-        title: course.data.courseCode,
-        headerRight: () => (
-          <IconButton icon={SquarePen} label="Sửa thông tin lớp" onPress={() => navigation.navigate('CourseForm', { courseId })} />
-        ),
-      });
+      navigation.setOptions({ title: course.data.courseCode });
     }
-  }, [course.data, courseId, navigation]);
+  }, [course.data, navigation]);
 
   const onRefresh = async () => {
     setRefreshing(true);

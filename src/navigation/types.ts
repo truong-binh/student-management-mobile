@@ -49,7 +49,6 @@ export type AuthScreenProps<T extends keyof AuthStackParamList> = NativeStackScr
 export type AppScreenProps<T extends keyof AppStackParamList> = NativeStackScreenProps<AppStackParamList, T>;
 
 declare global {
-  // eslint-disable-next-line @typescript-eslint/no-namespace
   namespace ReactNavigation {
     interface RootParamList extends AppStackParamList {}
   }
