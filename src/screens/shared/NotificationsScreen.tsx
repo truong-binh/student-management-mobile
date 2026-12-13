@@ -84,7 +84,6 @@ export function NotificationsScreen() {
     }
     const target = notificationTarget(item, role);
     if (target) {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       (navigation.navigate as any)(target.screen, target.params);
     }
   };

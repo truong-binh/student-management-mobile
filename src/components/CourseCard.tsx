@@ -1,3 +1,4 @@
+/* eslint-disable no-bitwise -- hash mã lớp ra màu */
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { BookOpen, UserRound, Users } from 'lucide-react-native';

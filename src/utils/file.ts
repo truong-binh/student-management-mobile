@@ -1,3 +1,4 @@
+/* eslint-disable no-bitwise -- giải mã UTF-8 từ chuỗi Latin-1 */
 import type { Tone } from '../theme';
 import type { PickedFile } from '../types/models';
 
@@ -189,6 +190,7 @@ export function mimeFromName(name: string): string {
 /** Tên file an toàn để lưu: bỏ ký tự cấm trên hệ thống file. */
 export function sanitizeFileName(value: string, fallback = 'file') {
   const cleaned = decodeFileName(value)
+    // eslint-disable-next-line no-control-regex -- bỏ ký tự điều khiển khỏi tên file
     .replace(/[<>:"/\\|?*\u0000-\u001F]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();

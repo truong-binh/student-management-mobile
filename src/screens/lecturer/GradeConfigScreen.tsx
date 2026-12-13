@@ -16,7 +16,7 @@ import { Card } from '../../components/ui/Card';
 import { Screen } from '../../components/ui/Layout';
 import { ErrorState, LoadingView } from '../../components/ui/States';
 import { DEFAULT_GRADE_COMPONENTS } from '../../constants';
-import { qk, useCourse } from '../../hooks/queries';
+import { useCourse } from '../../hooks/queries';
 import type { AppScreenProps } from '../../navigation/types';
 import { toast } from '../../utils/toast';
 

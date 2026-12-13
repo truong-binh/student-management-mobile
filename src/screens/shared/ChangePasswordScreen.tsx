@@ -1,4 +1,5 @@
 import React from 'react';
+import { StyleSheet } from 'react-native';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useNavigation } from '@react-navigation/native';
@@ -9,6 +10,7 @@ import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
 import { Screen } from '../../components/ui/Layout';
 import { FormTextField } from '../../components/ui/TextField';
+import { spacing } from '../../theme';
 import { toast } from '../../utils/toast';
 import { ChangePasswordForm, changePasswordSchema } from '../../validators';
 
@@ -36,7 +38,7 @@ export function ChangePasswordScreen() {
   return (
     <Screen keyboard>
       <Card>
-        <AppText variant="caption" secondary style={{ marginBottom: 16 }}>
+        <AppText variant="caption" secondary style={styles.hint}>
           Mật khẩu mới cần tối thiểu 6 ký tự. Sau khi đổi, phiên hiện tại vẫn giữ nguyên.
         </AppText>
         <FormTextField
@@ -61,3 +63,7 @@ export function ChangePasswordScreen() {
     </Screen>
   );
 }
+
+const styles = StyleSheet.create({
+  hint: { marginBottom: spacing.lg },
+});

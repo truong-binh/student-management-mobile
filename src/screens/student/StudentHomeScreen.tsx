@@ -14,6 +14,7 @@ import { EmptyState, ErrorState, ListSkeleton } from '../../components/ui/States
 import { DonutChart } from '../../components/charts/Charts';
 import { useStudentOverview } from '../../hooks/overview';
 import type { AppStackParamList } from '../../navigation/types';
+import type { Course } from '../../types/models';
 import { useAuthStore } from '../../store/authStore';
 import { colors, spacing } from '../../theme';
 import { dayjs, formatDeadline, greeting, hoursUntil } from '../../utils/date';
@@ -57,7 +58,7 @@ export function StudentHomeScreen() {
   }, [overview.items]);
 
   const courseById = useMemo(() => {
-    const map: Record<string, (typeof overview.courses)[number]> = {};
+    const map: Record<string, Course> = {};
     overview.courses.forEach(c => (map[c._id] = c));
     return map;
   }, [overview.courses]);

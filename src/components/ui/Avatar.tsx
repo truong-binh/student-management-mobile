@@ -1,3 +1,4 @@
+/* eslint-disable no-bitwise -- hash tên ra màu nền */
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { initials } from '../../utils/entity';
@@ -20,7 +21,7 @@ export function Avatar({ name, size = 40 }: { name?: string | null; size?: numbe
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
       style={[styles.avatar, { width: size, height: size, borderRadius: size / 2, backgroundColor: bg }]}>
-      <AppText color="#FFFFFF" style={{ fontSize: size * 0.38, lineHeight: size * 0.46, fontWeight: '700' }}>
+      <AppText color="#FFFFFF" style={[styles.text, { fontSize: size * 0.38, lineHeight: size * 0.46 }]}>
         {initials(name)}
       </AppText>
     </View>
@@ -29,4 +30,5 @@ export function Avatar({ name, size = 40 }: { name?: string | null; size?: numbe
 
 const styles = StyleSheet.create({
   avatar: { alignItems: 'center', justifyContent: 'center' },
+  text: { fontWeight: '700' },
 });

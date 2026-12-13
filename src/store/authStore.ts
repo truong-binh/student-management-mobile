@@ -1,3 +1,4 @@
+/* eslint-disable no-bitwise -- giải mã base64 payload JWT */
 import { create } from 'zustand';
 import * as Keychain from 'react-native-keychain';
 import { setTokenGetter, setUnauthorizedHandler } from '../api/client';
@@ -67,7 +68,7 @@ export function getTokenExpiry(token: string): number | null {
 
 function decodeBase64(input: string): string {
   const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=';
-  let str = input.replace(/=+$/, '');
+  let str = input.replace(/[=]+$/, '');
   let output = '';
   let buffer = 0;
   let bits = 0;
