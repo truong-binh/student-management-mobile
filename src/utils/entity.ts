@@ -35,13 +35,19 @@ export function lecturerName(course: Course | null | undefined) {
 }
 
 export function initials(name: string | undefined | null) {
-  if (!name) {
+  // Chỉ dùng các từ bắt đầu bằng chữ cái (bỏ "[TEST]", số…), VD "[TEST] Nguyễn An 901" → "AN".
+  const isLetter = (c: string) => c.toLowerCase() !== c.toUpperCase();
+  const letters = (name ?? '')
+    .trim()
+    .split(/\s+/)
+    .map(word => word.charAt(0))
+    .filter(isLetter);
+  if (!letters.length) {
     return '?';
   }
-  const parts = name.trim().split(/\s+/);
-  const first = parts[0]?.[0] ?? '';
-  const last = parts.length > 1 ? parts[parts.length - 1][0] : '';
-  return (parts.length > 1 ? last + first : first).toUpperCase() || '?';
+  const first = letters[0];
+  const last = letters.length > 1 ? letters[letters.length - 1] : '';
+  return (last + first).toUpperCase();
 }
 
 /** Gộp nhanh: map id → phần tử. */

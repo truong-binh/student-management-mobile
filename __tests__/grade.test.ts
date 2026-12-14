@@ -1,3 +1,4 @@
+import { initials } from '../src/utils/entity';
 import {
   attendanceScore,
   average,
@@ -115,5 +116,15 @@ describe('học kỳ', () => {
   it('average', () => {
     expect(average([])).toBeNull();
     expect(average([6, 8])).toBe(7);
+  });
+});
+
+describe('initials', () => {
+  it('tên + họ, bỏ ký tự không phải chữ', () => {
+    expect(initials('Nguyễn Văn An')).toBe('AN');
+    expect(initials('[TEST] Nguyễn An 901')).toBe('AN');
+    expect(initials('Đạt')).toBe('Đ');
+    expect(initials('  ')).toBe('?');
+    expect(initials(null)).toBe('?');
   });
 });
