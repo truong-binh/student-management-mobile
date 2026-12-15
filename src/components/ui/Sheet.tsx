@@ -10,6 +10,8 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { X } from 'lucide-react-native';
+import Toast from 'react-native-toast-message';
+import { toastConfig } from '../ToastConfig';
 import { colors, radius, spacing } from '../../theme';
 import { AppText } from './AppText';
 import { IconButton } from './Layout';
@@ -56,6 +58,8 @@ export function Sheet({ visible, onClose, title, subtitle, children, footer, dis
           {footer ? <View style={styles.footer}>{footer}</View> : null}
         </View>
       </KeyboardAvoidingView>
+      {/* Modal native nằm trên cây gốc: cần Toast riêng để lỗi/thành công khi sheet đang mở vẫn hiển thị. */}
+      <Toast config={toastConfig} topOffset={56} />
     </Modal>
   );
 }
@@ -86,5 +90,6 @@ const styles = StyleSheet.create({
     paddingTop: spacing.sm,
   },
   body: { paddingHorizontal: spacing.xl, paddingTop: spacing.md, paddingBottom: spacing.md, gap: spacing.sm },
-  footer: { flexDirection: 'row', gap: spacing.md, paddingHorizontal: spacing.xl, paddingTop: spacing.sm },
+  // Cột để nút fullWidth (alignSelf: stretch) giãn hết chiều ngang
+  footer: { gap: spacing.sm, paddingHorizontal: spacing.xl, paddingTop: spacing.sm },
 });
