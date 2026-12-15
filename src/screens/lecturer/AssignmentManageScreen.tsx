@@ -17,7 +17,7 @@ import { APPEAL_LECTURER_LABELS } from '../../constants';
 import { qk, useAssignment, useCourse, useStudentCounts } from '../../hooks/queries';
 import type { AppScreenProps } from '../../navigation/types';
 import { colors, spacing } from '../../theme';
-import { dayjs, formatDateTime, formatDeadline } from '../../utils/date';
+import { dayjs, formatDateTime, relativeDeadline } from '../../utils/date';
 import { studentOf } from '../../utils/entity';
 import { formatScore, isGraded } from '../../utils/grade';
 import { normalizeSearch } from '../../utils/text';
@@ -80,6 +80,7 @@ export function AssignmentManageScreen({ route, navigation }: AppScreenProps<'As
   }
   const a = assignment.data;
   const open = dayjs(a.dueDate).isAfter(dayjs());
+  const relative = relativeDeadline(a.dueDate);
 
   const confirmDelete = () =>
     Alert.alert('Xóa bài tập?', `"${a.title}" và toàn bộ bài nộp liên quan có thể bị ảnh hưởng. Không thể hoàn tác.`, [
@@ -102,7 +103,7 @@ export function AssignmentManageScreen({ route, navigation }: AppScreenProps<'As
         <AppText variant="h2" style={styles.title}>
           {a.title}
         </AppText>
-        <InfoRow label="Hạn nộp" value={`${formatDateTime(a.dueDate)}${open ? ` (${formatDeadline(a.dueDate)})` : ''}`} icon={Clock} />
+        <InfoRow label="Hạn nộp" value={`${formatDateTime(a.dueDate)}${relative ? ` (${relative})` : ''}`} icon={Clock} />
         <InfoRow label="Điểm tối đa" value={String(a.maxScore)} icon={Trophy} />
         <View style={styles.badges}>
           <Badge label={open ? 'Đang mở' : 'Đã đóng'} tone={open ? 'success' : 'neutral'} />

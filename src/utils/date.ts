@@ -77,6 +77,15 @@ export function formatDeadline(dueDate: DateInput, now: number = Date.now()) {
   return dayjs(dueDate).format('HH:mm - DD/MM/YYYY');
 }
 
+/** Chỉ phần tương đối ("Còn 5 giờ", "Còn 3 ngày") khi hạn còn ≤ 7 ngày; ngược lại null (tránh lặp ngày giờ). */
+export function relativeDeadline(dueDate: DateInput, now: number = Date.now()): string | null {
+  const hours = hoursUntil(dueDate, now);
+  if (!Number.isFinite(hours) || hours < 0 || hours > 24 * 7) {
+    return null;
+  }
+  return formatDeadline(dueDate, now);
+}
+
 export interface Countdown {
   days: number;
   hours: number;

@@ -12,7 +12,7 @@ import { StudentAssignmentState, studentAssignmentState } from '../../../hooks/o
 import { useCourseAssignments, useMySubmissions, useSubmissionByAssignment } from '../../../hooks/queries';
 import type { AppStackParamList } from '../../../navigation/types';
 import { colors, spacing, Tone } from '../../../theme';
-import { dayjs, formatDateTime, formatDeadline } from '../../../utils/date';
+import { dayjs, formatDateTime, relativeDeadline } from '../../../utils/date';
 import { formatScore } from '../../../utils/grade';
 
 export const STUDENT_STATE_META: Record<StudentAssignmentState, { label: string; tone: Tone }> = {
@@ -101,7 +101,7 @@ export function StudentAssignmentsTab({ courseId }: { courseId: string }) {
                     <Clock size={13} color={colors.textMuted} />
                     <AppText variant="small" secondary>
                       {formatDateTime(item.dueDate)}
-                      {item.state === 'open' ? ` · ${formatDeadline(item.dueDate)}` : ''}
+                      {item.state === 'open' && relativeDeadline(item.dueDate) ? ` · ${relativeDeadline(item.dueDate)}` : ''}
                     </AppText>
                   </View>
                 </View>
