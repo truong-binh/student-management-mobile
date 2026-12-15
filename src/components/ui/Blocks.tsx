@@ -157,7 +157,8 @@ const styles = StyleSheet.create({
   pressed: { opacity: 0.9 },
   tile: {
     flex: 1,
-    minWidth: 140,
+    // minWidth 0: hàng 3 thẻ (Quản lý bài tập) không tràn trên màn hình ~360dp
+    minWidth: 0,
     backgroundColor: colors.surface,
     borderRadius: radius.lg,
     padding: spacing.md + 2,
