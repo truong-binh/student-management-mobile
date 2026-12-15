@@ -75,5 +75,5 @@ export function LecturerCourseScreen({ route, navigation }: AppScreenProps<'Lect
 }
 
 const styles = StyleSheet.create({
-  tabs: { minWidth: '100%', paddingVertical: spacing.xs },
+  tabs: { flexGrow: 1, minWidth: '100%', paddingVertical: spacing.xs },
 });

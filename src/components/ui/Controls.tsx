@@ -195,12 +195,21 @@ const styles = StyleSheet.create({
   },
   chipActive: { backgroundColor: colors.primary, borderColor: colors.primary },
   segmented: {
+    flexGrow: 1,
     flexDirection: 'row',
     backgroundColor: '#E9EEF7',
     borderRadius: radius.md,
     padding: 4,
   },
-  segment: { flex: 1, alignItems: 'center', justifyContent: 'center', minHeight: 36, borderRadius: radius.sm },
+  // flexGrow (không dùng flex: 1) để tab vẫn giữ khoảng đệm khi nằm trong ScrollView ngang
+  segment: {
+    flexGrow: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    minHeight: 36,
+    paddingHorizontal: 12,
+    borderRadius: radius.sm,
+  },
   segmentActive: { backgroundColor: colors.surface },
   track: { backgroundColor: '#E6EBF3', overflow: 'hidden', width: '100%' },
   fill: { height: '100%' },

@@ -75,5 +75,5 @@ export function StudentCourseScreen({ route, navigation }: AppScreenProps<'Stude
 }
 
 const styles = StyleSheet.create({
-  tabs: { marginVertical: spacing.xs },
+  tabs: { flexGrow: 1, marginVertical: spacing.xs },
 });
