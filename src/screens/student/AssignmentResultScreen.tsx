@@ -1,6 +1,6 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
-import { Calendar, Clock, MessageSquareReply, Trophy } from 'lucide-react-native';
+import { Calendar, CalendarClock, Clock, MessageSquareReply } from 'lucide-react-native';
 import { AIFeedbackView } from '../../components/AIFeedbackView';
 import { SubmissionFiles } from '../../components/FileViews';
 import { AppText } from '../../components/ui/AppText';
@@ -90,7 +90,7 @@ export function AssignmentResultScreen({ route, navigation }: AppScreenProps<'As
         <View style={styles.info}>
           <InfoRow label="Nộp lúc" value={formatDateTime(submission.submittedAt ?? submission.createdAt)} icon={Clock} />
           {submission.gradedAt ? <InfoRow label="Chấm lúc" value={formatDateTime(submission.gradedAt)} icon={Calendar} /> : null}
-          <InfoRow label="Hạn nộp" value={formatDateTime(a.dueDate)} icon={Trophy} />
+          <InfoRow label="Hạn nộp" value={formatDateTime(a.dueDate)} icon={CalendarClock} />
         </View>
         {appeal !== 'NONE' ? (
           <View style={styles.appeal}>
