@@ -113,6 +113,12 @@ export function InfoRow({ label, value, icon: Icon }: { label: string; value?: s
 }
 
 /** Banner thông tin/cảnh báo trong nội dung. */
+/** Nội dung chỉ gồm chuỗi/số (kể cả mảng nhiều đoạn) → phải bọc trong <Text>, nếu không RN báo lỗi và bản release bị crash. */
+function isPlainText(children: React.ReactNode) {
+  const parts = React.Children.toArray(children);
+  return parts.length > 0 && parts.every(part => typeof part === 'string' || typeof part === 'number');
+}
+
 export function Callout({
   tone = 'info',
   icon: Icon,
@@ -134,7 +140,7 @@ export function Callout({
             {title}
           </AppText>
         ) : null}
-        {typeof children === 'string' ? (
+        {isPlainText(children) ? (
           <AppText variant="caption" color={colors.textSecondary}>
             {children}
           </AppText>
