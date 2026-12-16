@@ -1,97 +1,85 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Student Management — Mobile (React Native)
 
-# Getting Started
+Ứng dụng di động **Android + iOS** của hệ thống quản lý học tập *Student Management*, chuyển đổi từ website (React + Vite) sang **React Native CLI + TypeScript** và **dùng lại nguyên backend hiện có** (Express + MongoDB Atlas). Không dùng WebView, không dữ liệu giả, không thay đổi nghiệp vụ.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+| | |
+|---|---|
+| Vai trò | Sinh viên, Giảng viên (phân quyền theo `role` trong JWT) |
+| Nền tảng | Android 7.0+ (minSdk 24) · iOS 15.1+ (cần macOS để build) |
+| Backend | `student-management-back-end` (nhánh `develop`, cổng 5000) |
+| Trạng thái | Hoàn thành chức năng, đã kiểm thử E2E trên Android Emulator với backend thật — xem [docs/TEST_REPORT.md](docs/TEST_REPORT.md) |
 
-## Step 1: Start Metro
+<p>
+<img src="docs/screenshots/02-gv-tong-quan.jpg" width="180"/>
+<img src="docs/screenshots/03-gv-chi-tiet-lop.jpg" width="180"/>
+<img src="docs/screenshots/07-sv-nop-bai.jpg" width="180"/>
+<img src="docs/screenshots/08-sv-ket-qua-ai.jpg" width="180"/>
+</p>
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## Công nghệ
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+React Native 0.81 (New Architecture, Hermes) · TypeScript · React Navigation 7 (native-stack + bottom-tabs) · TanStack Query 5 · Zustand 5 · Axios · React Hook Form + Zod 4 · react-native-keychain (lưu token an toàn) · AsyncStorage (cấu hình máy chủ) · @react-native-documents/picker · react-native-blob-util · react-native-svg (biểu đồ) · lucide-react-native · Jest.
 
-```sh
-# Using npm
-npm start
+## Chạy nhanh (môi trường phát triển)
 
-# OR using Yarn
-yarn start
+Yêu cầu: Node.js ≥ 20, JDK 17 hoặc 21 (đã build bằng JDK 21), Android Studio (SDK 36, emulator) — xem [docs/BUILD_ANDROID.md](docs/BUILD_ANDROID.md).
+
+```bash
+# 1. Backend (thư mục student-management-back-end, cần file .env — xem docs/ENVIRONMENT.md)
+npm install && npm run dev            # http://localhost:5000
+
+# 2. App
+cd student-management-mobile
+npm install
+npm start                             # Metro
+npm run android                       # build + cài lên emulator/thiết bị
 ```
 
-## Step 2: Build and run your app
+Emulator Android truy cập backend trên máy qua `http://10.0.2.2:5000` (mặc định bản debug). Điện thoại thật: chạm dòng **"Máy chủ: …"** ở màn đăng nhập và nhập `http://<IP-LAN-của-máy>:5000`.
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+## Lệnh kiểm tra
 
-### Android
-
-```sh
-# Using npm
-npm run android
-
-# OR using Yarn
-yarn android
+```bash
+npx tsc --noEmit        # kiểm tra kiểu
+npm run lint            # ESLint
+npm test                # 79 unit test (Jest)
 ```
 
-### iOS
+## Cấu trúc thư mục
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
+```
+src/
+  api/          # Axios client, envelope {status, success, message, data}, xử lý 401/timeout/mạng; module theo tài nguyên
+  config/       # môi trường (dev/prod), địa chỉ máy chủ có thể đổi lúc chạy
+  store/        # Zustand: phiên đăng nhập (token trong Keychain/Keystore)
+  hooks/        # TanStack Query: queries.ts (key factory), overview.ts (tổng hợp dashboard)
+  navigation/   # RootNavigator (Auth/App stack theo vai trò), notificationTarget (điều hướng từ thông báo)
+  screens/      # auth/ · shared/ · student/ · lecturer/ (+ course/ các tab chi tiết lớp)
+  components/   # ui/ (design system) + thành phần nghiệp vụ (CourseCard, GradeComponentsEditor…)
+  validators/   # Zod schema khớp ràng buộc backend
+  utils/        # điểm/GPA, ngày giờ, file, chuỗi tiếng Việt
+__tests__/      # unit test
+docs/           # tài liệu dự án
 ```
 
-Then, and every time you update your native dependencies, run:
+## Tài liệu
 
-```sh
-bundle exec pod install
-```
+| Tài liệu | Nội dung |
+|---|---|
+| [MIGRATION_PROGRESS.md](MIGRATION_PROGRESS.md) | Tiến độ theo giai đoạn chuyển đổi |
+| [docs/AUDIT.md](docs/AUDIT.md) | Audit Web + Backend trước khi chuyển đổi |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Kiến trúc, sơ đồ luồng |
+| [docs/API.md](docs/API.md) | Danh sách API Mobile sử dụng |
+| [docs/WEB_MOBILE_MAPPING.md](docs/WEB_MOBILE_MAPPING.md) | Đối chiếu chức năng Web ↔ Mobile |
+| [docs/ENVIRONMENT.md](docs/ENVIRONMENT.md) | Biến môi trường, cấu hình máy chủ |
+| [docs/TEST_REPORT.md](docs/TEST_REPORT.md) | Test case và kết quả kiểm thử |
+| [docs/BUILD_ANDROID.md](docs/BUILD_ANDROID.md) · [docs/BUILD_IOS.md](docs/BUILD_IOS.md) | Hướng dẫn build |
+| [docs/DEPLOY_BACKEND.md](docs/DEPLOY_BACKEND.md) | Triển khai backend cho app |
+| [docs/INSTALL_AND_DEMO.md](docs/INSTALL_AND_DEMO.md) | Cài APK lên điện thoại + kịch bản demo 7–10 phút |
+| [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md) | Hạn chế, việc chưa làm, lỗi backend cần báo nhóm |
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+## Bảo mật
 
-```sh
-# Using npm
-npm run ios
-
-# OR using Yarn
-yarn ios
-```
-
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
-
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
-
-## Step 3: Modify your app
-
-Now that you have successfully run the app, let's make changes!
-
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
-
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+- App **không chứa** bất kỳ khóa bí mật nào (JWT_SECRET, MONGODB_URI, Cloudinary, SMTP, khóa AI) — tất cả nằm ở backend.
+- Token JWT lưu trong Android Keystore / iOS Keychain; hết hạn (401) tự đăng xuất.
+- Bản release chỉ cho HTTPS; HTTP chỉ bật khi build demo LAN bằng `-PallowCleartext=true`.

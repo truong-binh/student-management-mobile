@@ -28,6 +28,7 @@
 ## 2. Tổng quan kiến trúc Backend (`develop`)
 
 - **Stack:** Node.js 20, Express 4 (Babel, alias `@/`), MongoDB Atlas qua Mongoose 8, JWT (`jsonwebtoken`), bcrypt, multer + `multer-storage-cloudinary` (Cloudinary, `resource_type: raw`), xlsx/exceljs (import/export Excel), node-cron (nhắc hạn nộp), Brevo (gửi mail), Groq API tương thích OpenAI (`llama-3.3-70b-versatile`) để **AI chấm bài**, Swagger tại `/api/docs`.
+  > Cập nhật 17/12/2026: Groq đã gỡ model `llama-3.3-70b-versatile` → AI chấm bài lỗi 500. Sửa ở nhánh backend `fix/groq-model` (model cấu hình qua `GROQ_MODEL`, mặc định `openai/gpt-oss-120b`).
 - **Triển khai:** Vercel serverless (`api/[[...slug]].js` + `vercel.json`) hoặc `node build/main.js`.
 - **Pipeline request:** `cors` → `standardResponseHandler` (chuẩn hóa mọi `res.json` thành `{ status, success, message, data | error }`) → favicon/static → rate limit (`REQUESTS_LIMIT_PER_MINUTE`, mặc định 100/phút/IP) → helmet → body parser 50 MB → routes → 404 → error handler.
 - **Xác thực:** `authMiddleware` đọc `Authorization: Bearer`, verify JWT (`JWT_SECRET`, type `USER_AUTHORIZATION`, hết hạn `LOGIN_EXPIRE_IN=7d`), gán `req.user = { id, email, role }`. Không có refresh token, không có endpoint logout (JWT stateless).
