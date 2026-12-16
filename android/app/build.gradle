@@ -107,6 +107,43 @@ android {
     }
 }
 
+// Bản release mặc định CHỈ cho HTTPS. Khi demo với backend chạy trong mạng LAN (http://192.168.x.x:5000)
+// build bằng: ./gradlew assembleRelease -PallowCleartext=true
+// (onVariants chạy sau finalizeDsl của React Native Gradle Plugin nên ghi đè được placeholder "false").
+androidComponents {
+    onVariants(selector().withBuildType("release")) { variant ->
+        if (project.findProperty("allowCleartext") == "true") {
+            variant.manifestPlaceholders.put("usesCleartextTraffic", "true")
+        }
+    }
+}
+
+// Windows: khi build từ ổ ảo `subst` (đường dẫn ngắn cho CMake), Metro vẫn phải đóng gói JS từ đường dẫn
+// thật của dự án, nếu không sẽ lỗi "Failed to get the SHA-1". Dùng:
+//   ./gradlew assembleRelease -PjsRoot="D:/duong/dan/that/student-management-mobile"
+// Task đóng gói tính đường dẫn tương đối so với root nên mọi đường dẫn của task được đổi sang cùng ổ đĩa
+// (ổ ảo và thư mục thật là cùng một nơi). whenReady chạy sau khi React Native Gradle Plugin cấu hình xong task.
+if (project.hasProperty("jsRoot")) {
+    def jsRootDir = file(project.property("jsRoot"))
+    def virtualRoot = rootProject.projectDir.parentFile.absolutePath
+    def toReal = { File f ->
+        def path = f.absolutePath
+        path.startsWith(virtualRoot) ? new File(jsRootDir, path.substring(virtualRoot.length())) : f
+    }
+    gradle.taskGraph.whenReady { graph ->
+        graph.allTasks.findAll { it instanceof com.facebook.react.tasks.BundleHermesCTask }.each { task ->
+            task.root.set(jsRootDir)
+            task.reactNativeDir.set(new File(jsRootDir, "node_modules/react-native"))
+            task.cliFile.set(new File(jsRootDir, "node_modules/react-native/cli.js"))
+            task.entryFile.set(new File(jsRootDir, "index.js"))
+            task.jsBundleDir.set(toReal(task.jsBundleDir.get().asFile))
+            task.resourcesDir.set(toReal(task.resourcesDir.get().asFile))
+            task.jsIntermediateSourceMapsDir.set(toReal(task.jsIntermediateSourceMapsDir.get().asFile))
+            task.jsSourceMapsDir.set(toReal(task.jsSourceMapsDir.get().asFile))
+        }
+    }
+}
+
 dependencies {
     // The version of react-native is set by the React Native Gradle Plugin
     implementation("com.facebook.react:react-android")
