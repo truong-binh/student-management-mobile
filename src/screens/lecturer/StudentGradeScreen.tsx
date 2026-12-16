@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { Info, PencilLine, TriangleAlert } from 'lucide-react-native';
+import { Info, Lock, PencilLine, TriangleAlert } from 'lucide-react-native';
 import { gradesApi } from '../../api/academic';
 import { AppText } from '../../components/ui/AppText';
 import { Avatar } from '../../components/ui/Avatar';
@@ -90,6 +90,9 @@ export function StudentGradeScreen({ route, navigation }: AppScreenProps<'Studen
   const completed = grade.data?.status === 'COMPLETED';
   const attendance = rows.find(r => r.type === 'ATTENDANCE');
   const banned = typeof attendance?.score === 'number' && attendance.score < ATTENDANCE_BAN_THRESHOLD;
+  // Backend khóa đầu điểm thành phần (isLocked) khi đã có điểm Cuối kỳ hoặc SV bị cấm thi; điểm Cuối kỳ vẫn sửa được.
+  const finalExam = rows.find(r => r.type === 'FINAL_EXAM');
+  const locked = banned || (finalExam?.score !== null && finalExam?.score !== undefined);
   const label = scoreLabel(grade.data?.finalScore);
 
   return (
@@ -152,7 +155,11 @@ export function StudentGradeScreen({ route, navigation }: AppScreenProps<'Studen
                 <AppText variant="h3" color={r.score === null ? colors.textMuted : colors.text}>
                   {r.score === null || r.score === undefined ? '—' : formatScore(r.score)}
                 </AppText>
-                {!auto ? (
+                {!auto && locked && r.type !== 'FINAL_EXAM' ? (
+                  <View style={styles.iconSpace} accessible accessibilityLabel={`${r.name}: đã khóa`}>
+                    <Lock size={18} color={colors.textMuted} />
+                  </View>
+                ) : !auto ? (
                   <IconButton
                     icon={PencilLine}
                     label={`Nhập điểm ${r.name}`}
@@ -206,5 +213,5 @@ const styles = StyleSheet.create({
   final: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginVertical: spacing.md },
   badges: { alignItems: 'flex-end', gap: spacing.xs },
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingLeft: spacing.lg, paddingRight: spacing.xs, paddingVertical: spacing.sm },
-  iconSpace: { width: 44 },
+  iconSpace: { width: 44, alignItems: 'center', justifyContent: 'center' },
 });
