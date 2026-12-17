@@ -1,0 +1,10 @@
+BAI TAP: HAM GIAI THUA
+
+Viet ham factorial(n) bang JavaScript.
+- n la so nguyen khong am: tra ve n! (0! = 1)
+- n am hoac khong phai so nguyen: tra ve null
+
+Tieu chi cham (10 diem):
+- Dung ket qua voi n = 0, 1, 5, 10: 6 diem
+- Xu ly dau vao khong hop le: 2 diem
+- Code ro rang, dat ten hop ly: 2 diem
