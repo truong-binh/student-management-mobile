@@ -197,7 +197,7 @@ export function CoursesScreen() {
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: colors.background },
+  safe: { flex: 1 },
   flex: { flex: 1 },
   header: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingHorizontal: spacing.lg, paddingTop: spacing.md },
   tools: { paddingHorizontal: spacing.lg, paddingVertical: spacing.md, gap: spacing.md },

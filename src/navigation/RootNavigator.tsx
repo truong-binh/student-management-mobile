@@ -10,6 +10,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Bell, BookOpen, CalendarDays, House, SquarePen, UserRound } from 'lucide-react-native';
 import { RouteProp, useNavigation } from '@react-navigation/native';
 import { IconButton } from '../components/ui/Layout';
+import { PtitLogo, renderWithBackground } from '../components/ui/Brand';
 import { notificationsApi } from '../api/academic';
 import { CountDot } from '../components/ui/Badge';
 import { NOTIFICATION_POLL_MS } from '../config/env';
@@ -101,6 +102,8 @@ function MainTabs() {
         tabBarInactiveTintColor: colors.textMuted,
         tabBarLabelStyle: { fontSize: 11, fontWeight: '600' },
         tabBarStyle: { borderTopColor: colors.border, backgroundColor: colors.surface },
+        // Trong suốt để thấy ảnh nền của màn chứa tab
+        sceneStyle: { backgroundColor: 'transparent' },
       }}>
       <Tabs.Screen
         name="Home"
@@ -138,7 +141,7 @@ const lecturerCourseOptions = ({ route }: { route: RouteProp<AppStackParamList, 
 function AppNavigator() {
   const lecturer = useAuthStore(s => s.user?.role === 'LECTURER');
   return (
-    <AppStack.Navigator screenOptions={stackScreenOptions}>
+    <AppStack.Navigator screenOptions={stackScreenOptions} screenLayout={renderWithBackground}>
       <AppStack.Screen name="Tabs" component={MainTabs} options={{ headerShown: false }} />
       <AppStack.Screen name="Announcements" component={AnnouncementsScreen} options={{ title: 'Thông báo lớp' }} />
       <AppStack.Screen name="ChangePassword" component={ChangePasswordScreen} options={{ title: 'Đổi mật khẩu' }} />
@@ -171,7 +174,7 @@ function AppNavigator() {
 
 function AuthNavigator() {
   return (
-    <AuthStack.Navigator screenOptions={stackScreenOptions}>
+    <AuthStack.Navigator screenOptions={stackScreenOptions} screenLayout={renderWithBackground}>
       <AuthStack.Screen name="Login" component={LoginScreen} options={{ headerShown: false }} />
       <AuthStack.Screen name="Register" component={RegisterScreen} options={{ headerShown: false }} />
       <AuthStack.Screen name="ForgotPassword" component={ForgotPasswordScreen} options={{ headerShown: false }} />
@@ -186,7 +189,8 @@ export function RootNavigator() {
   if (status === 'loading') {
     return (
       <View style={styles.splash}>
-        <ActivityIndicator size="large" color={colors.textInverse} />
+        <PtitLogo height={110} />
+        <ActivityIndicator size="large" color={colors.primary} />
       </View>
     );
   }
@@ -195,5 +199,5 @@ export function RootNavigator() {
 
 const styles = StyleSheet.create({
   badge: { position: 'absolute', top: -6, right: -12 },
-  splash: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.navy },
+  splash: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 28, backgroundColor: colors.surface },
 });

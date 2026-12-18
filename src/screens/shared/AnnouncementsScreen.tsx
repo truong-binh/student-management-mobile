@@ -151,7 +151,7 @@ export function AnnouncementsScreen({ route, navigation }: AppScreenProps<'Annou
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: colors.background },
+  root: { flex: 1 },
   list: { padding: spacing.lg, gap: spacing.md, paddingBottom: spacing.xxxl },
   header: { gap: spacing.md },
   flex: { flex: 1 },
