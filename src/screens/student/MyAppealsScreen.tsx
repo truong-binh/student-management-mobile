@@ -66,8 +66,8 @@ export function MyAppealsScreen({ navigation }: AppScreenProps<'MyAppeals'>) {
       ListHeaderComponent={
         <View style={styles.header}>
           <View style={styles.tiles}>
-            <StatTile label="Đang xử lý" value={pending} icon={Hourglass} tone="warning" />
-            <StatTile label="Đã giải quyết" value={resolved} icon={CircleCheck} tone="success" />
+            <StatTile label="Đang xử lý" value={pending} icon={Hourglass} />
+            <StatTile label="Đã giải quyết" value={resolved} icon={CircleCheck} />
           </View>
           <SearchBar value={keyword} onChangeText={setKeyword} placeholder="Tìm theo bài tập, môn học, nội dung" />
           <ChipGroup<Filter>
@@ -127,7 +127,7 @@ export function MyAppealsScreen({ navigation }: AppScreenProps<'MyAppeals'>) {
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: colors.background },
+  root: { flex: 1 },
   list: { padding: spacing.lg, gap: spacing.md, paddingBottom: spacing.xxxl },
   header: { gap: spacing.md },
   tiles: { flexDirection: 'row', gap: spacing.md },

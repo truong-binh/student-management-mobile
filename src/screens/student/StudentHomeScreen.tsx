@@ -7,6 +7,7 @@ import { BookOpen, CalendarClock, ClipboardCheck, Clock, Layers, Star } from 'lu
 import { AppText } from '../../components/ui/AppText';
 import { Avatar } from '../../components/ui/Avatar';
 import { Badge } from '../../components/ui/Badge';
+import { BrandBar } from '../../components/ui/Brand';
 import { StatTile } from '../../components/ui/Blocks';
 import { Card } from '../../components/ui/Card';
 import { Divider, SectionHeader } from '../../components/ui/Layout';
@@ -79,6 +80,7 @@ export function StudentHomeScreen() {
         refreshControl={
           <RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={[colors.primary]} tintColor={colors.primary} />
         }>
+        <BrandBar />
         <View style={styles.hello}>
           <View style={styles.flex}>
             <AppText variant="caption" secondary>
@@ -98,14 +100,12 @@ export function StudentHomeScreen() {
             label="Lớp học phần"
             value={overview.courses.length}
             icon={BookOpen}
-            tone="primary"
             onPress={() => navigation.navigate('Tabs', { screen: 'Courses' })}
           />
           <StatTile
             label="Điểm TB bài tập"
             value={avg === null ? '—' : avg.toFixed(2)}
             icon={Star}
-            tone="success"
             hint={avg === null ? 'Chưa có điểm' : scoreLabel(avg).label}
             onPress={() => navigation.navigate('GradeOverview')}
           />
@@ -115,43 +115,27 @@ export function StudentHomeScreen() {
             label="Bài chưa nộp"
             value={pending.length}
             icon={Clock}
-            tone={pending.length ? 'warning' : 'neutral'}
             hint={counts.overdue ? `${counts.overdue} bài quá hạn` : undefined}
             onPress={() => navigation.navigate('UpcomingDeadlines')}
           />
-          <StatTile label="Tổng tín chỉ" value={credits} icon={Layers} tone="purple" />
+          <StatTile label="Tổng tín chỉ" value={credits} icon={Layers} />
         </View>
 
         {overview.items.length ? (
           <Card>
             <AppText variant="h3">Tình trạng bài tập</AppText>
-            <View style={styles.donutRow}>
+            {/* DonutChart đã kèm chú thích; không bọc thêm hàng/chú thích thứ hai (gây vỡ bố cục) */}
+            <View style={styles.donutWrap}>
               <DonutChart
                 segments={[
-                  { value: counts.graded, color: colors.success, label: 'Đã chấm' },
-                  { value: counts.submitted, color: colors.info, label: 'Chờ chấm' },
-                  { value: counts.open, color: colors.warning, label: 'Chưa nộp' },
-                  { value: counts.overdue, color: colors.danger, label: 'Quá hạn' },
+                  { value: counts.graded, color: colors.chartTeal, label: 'Đã chấm' },
+                  { value: counts.submitted, color: colors.chartBlue, label: 'Đã nộp, chờ chấm' },
+                  { value: counts.open, color: colors.chartAmber, label: 'Chưa nộp' },
+                  { value: counts.overdue, color: colors.chartRed, label: 'Quá hạn' },
                 ]}
                 centerValue={String(overview.items.length)}
                 centerLabel="bài tập"
               />
-              <View style={styles.legend}>
-                {[
-                  { label: 'Đã chấm', value: counts.graded, color: colors.success },
-                  { label: 'Đã nộp, chờ chấm', value: counts.submitted, color: colors.info },
-                  { label: 'Chưa nộp', value: counts.open, color: colors.warning },
-                  { label: 'Quá hạn', value: counts.overdue, color: colors.danger },
-                ].map(l => (
-                  <View key={l.label} style={styles.legendRow}>
-                    <View style={[styles.legendDot, { backgroundColor: l.color }]} />
-                    <AppText variant="caption" secondary style={styles.flex}>
-                      {l.label}
-                    </AppText>
-                    <AppText variant="captionStrong">{l.value}</AppText>
-                  </View>
-                ))}
-              </View>
             </View>
           </Card>
         ) : null}
@@ -243,15 +227,12 @@ export function StudentHomeScreen() {
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: colors.background },
+  safe: { flex: 1 },
   content: { padding: spacing.lg, gap: spacing.md, paddingBottom: spacing.xxxl },
   flex: { flex: 1 },
   hello: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, marginBottom: spacing.xs },
   tiles: { flexDirection: 'row', gap: spacing.md },
-  donutRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.lg, marginTop: spacing.md },
-  legend: { flex: 1, gap: spacing.sm },
-  legendRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-  legendDot: { width: 10, height: 10, borderRadius: 5 },
+  donutWrap: { marginTop: spacing.md },
   rowTop: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   score: { alignItems: 'flex-end', gap: 2 },
 });

@@ -4,12 +4,11 @@ import { ChevronRight, LucideIcon } from 'lucide-react-native';
 import { colors, radius, spacing, Tone, toneColors, TOUCH_MIN } from '../../theme';
 import { AppText } from './AppText';
 
-/** Ô thống kê nhỏ: icon + số + nhãn. */
+/** Ô thống kê theo thẻ "Tổng quan" bản Web: nhãn đỏ, số lớn, icon thương hiệu bên phải. */
 export function StatTile({
   label,
   value,
   icon: Icon,
-  tone = 'primary',
   hint,
   onPress,
   style,
@@ -17,12 +16,10 @@ export function StatTile({
   label: string;
   value: string | number;
   icon: LucideIcon;
-  tone?: Tone;
   hint?: string;
   onPress?: () => void;
   style?: StyleProp<ViewStyle>;
 }) {
-  const palette = toneColors[tone];
   return (
     <Pressable
       disabled={!onPress}
@@ -30,15 +27,17 @@ export function StatTile({
       accessibilityRole={onPress ? 'button' : 'summary'}
       accessibilityLabel={`${label}: ${value}`}
       style={({ pressed }) => [styles.tile, pressed && styles.pressed, style]}>
-      <View style={[styles.tileIcon, { backgroundColor: palette.bg }]}>
-        <Icon size={18} color={palette.fg} />
+      <View style={styles.tileLabel}>
+        <AppText variant="small" color={colors.textInverse} numberOfLines={2} style={styles.tileLabelText}>
+          {label}
+        </AppText>
       </View>
-      <AppText variant="h1" style={styles.tileValue} numberOfLines={1} adjustsFontSizeToFit>
-        {value}
-      </AppText>
-      <AppText variant="caption" secondary numberOfLines={2}>
-        {label}
-      </AppText>
+      <View style={styles.tileBody}>
+        <AppText style={styles.tileValue} numberOfLines={1} adjustsFontSizeToFit>
+          {value}
+        </AppText>
+        <Icon size={20} color={colors.primary} strokeWidth={2.25} />
+      </View>
       {hint ? (
         <AppText variant="small" muted numberOfLines={1} style={styles.hint}>
           {hint}
@@ -68,7 +67,7 @@ export function ListRow({
   danger?: boolean;
   showChevron?: boolean;
 }) {
-  const palette = toneColors[danger ? 'danger' : tone];
+  const iconColor = danger ? colors.danger : tone === 'primary' ? colors.textSecondary : toneColors[tone].fg;
   return (
     <Pressable
       onPress={onPress}
@@ -77,8 +76,8 @@ export function ListRow({
       accessibilityLabel={title}
       style={({ pressed }) => [styles.row, pressed && styles.rowPressed]}>
       {Icon ? (
-        <View style={[styles.rowIcon, { backgroundColor: palette.bg }]}>
-          <Icon size={18} color={palette.fg} />
+        <View style={styles.rowIcon}>
+          <Icon size={20} color={iconColor} />
         </View>
       ) : null}
       <View style={styles.flex}>
@@ -165,15 +164,23 @@ const styles = StyleSheet.create({
     borderWidth: StyleSheet.hairlineWidth,
     borderColor: colors.border,
   },
-  tileIcon: {
-    width: 34,
-    height: 34,
-    borderRadius: radius.sm + 2,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: spacing.sm,
+  tileLabel: {
+    alignSelf: 'flex-start',
+    maxWidth: '100%',
+    backgroundColor: colors.primary,
+    borderRadius: 6,
+    paddingHorizontal: spacing.sm,
+    paddingVertical: 3,
   },
-  tileValue: { marginBottom: 2 },
+  tileLabelText: { fontWeight: '700' },
+  tileBody: {
+    flexDirection: 'row',
+    alignItems: 'flex-end',
+    justifyContent: 'space-between',
+    gap: spacing.xs,
+    marginTop: spacing.md,
+  },
+  tileValue: { flexShrink: 1, fontSize: 24, lineHeight: 30, fontWeight: '800', color: '#2D3748' },
   hint: { marginTop: 2 },
   row: {
     flexDirection: 'row',
@@ -184,7 +191,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.lg,
   },
   rowPressed: { backgroundColor: colors.surfaceMuted },
-  rowIcon: { width: 36, height: 36, borderRadius: radius.sm + 2, alignItems: 'center', justifyContent: 'center' },
+  rowIcon: { width: 24, alignItems: 'center', justifyContent: 'center' },
   infoRow: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm, paddingVertical: 6 },
   infoLabel: { width: 110, paddingTop: 2 },
   infoValue: { flex: 1 },

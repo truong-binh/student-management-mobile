@@ -73,9 +73,9 @@ export function UpcomingDeadlinesScreen({ navigation }: AppScreenProps<'Upcoming
       ListHeaderComponent={
         <View style={styles.header}>
           <View style={styles.tiles}>
-            <StatTile label="Chưa nộp" value={stats.total} icon={ClipboardCheck} tone="primary" />
-            <StatTile label="Trong 24 giờ" value={stats.in24h} icon={Hourglass} tone="danger" />
-            <StatTile label="Trong 7 ngày" value={stats.in7d} icon={CalendarClock} tone="warning" />
+            <StatTile label="Chưa nộp" value={stats.total} icon={ClipboardCheck} />
+            <StatTile label="Trong 24 giờ" value={stats.in24h} icon={Hourglass} />
+            <StatTile label="Trong 7 ngày" value={stats.in7d} icon={CalendarClock} />
           </View>
           {overdue > 0 ? (
             <AppText variant="caption" color={colors.danger}>
@@ -138,7 +138,7 @@ export function UpcomingDeadlinesScreen({ navigation }: AppScreenProps<'Upcoming
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: colors.background },
+  root: { flex: 1 },
   list: { padding: spacing.lg, gap: spacing.md, paddingBottom: spacing.xxxl },
   header: { gap: spacing.md },
   tiles: { flexDirection: 'row', gap: spacing.sm },

@@ -48,14 +48,12 @@ function StudentAcademic() {
           label="GPA tích lũy"
           value={report.overall === null ? '—' : report.overall.toFixed(2)}
           icon={Award}
-          tone="primary"
           hint={gpaRank(report.overall)}
         />
         <StatTile
           label="Tín chỉ tích lũy / tổng"
           value={`${report.accumulatedCredits}/${report.totalCredits}`}
           icon={BookOpen}
-          tone="success"
         />
       </View>
       {report.semesters.length ? (
@@ -120,21 +118,19 @@ function LecturerTeaching() {
     <>
       <SectionHeader title="Thống kê giảng dạy" />
       <View style={styles.tiles}>
-        <StatTile label="Lớp học phần" value={overview.courses.length} icon={BookOpen} tone="primary" />
-        <StatTile label="Sinh viên" value={overview.totals.students} icon={Users} tone="success" />
+        <StatTile label="Lớp học phần" value={overview.courses.length} icon={BookOpen} />
+        <StatTile label="Sinh viên" value={overview.totals.students} icon={Users} />
       </View>
       <View style={styles.tiles}>
         <StatTile
           label="Bài đã chấm / đã nộp"
           value={`${overview.totals.graded}/${overview.totals.submitted}`}
           icon={ClipboardList}
-          tone="info"
         />
         <StatTile
           label="Phúc khảo chờ trả lời"
           value={overview.totals.pendingAppeals}
           icon={MessageSquareReply}
-          tone="warning"
           onPress={() => navigation.navigate('LecturerAppeals')}
         />
       </View>
@@ -253,7 +249,7 @@ export function AccountScreen() {
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: colors.background },
+  safe: { flex: 1 },
   content: { padding: spacing.lg, gap: spacing.lg, paddingBottom: spacing.xxxl },
   flex: { flex: 1 },
   profileTop: { flexDirection: 'row', gap: spacing.lg, alignItems: 'center' },

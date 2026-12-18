@@ -35,38 +35,18 @@ export function StudentAttendanceTab({ courseId }: { courseId: string }) {
   return (
     <View style={styles.root}>
       <Card>
-        <View style={styles.summary}>
-          <DonutChart
-            size={110}
-            segments={[
-              { label: ATTENDANCE_LABELS.PRESENT.label, value: summary.present, color: toneColors.success.fg },
-              { label: ATTENDANCE_LABELS.LATE.label, value: summary.late, color: toneColors.warning.fg },
-              { label: ATTENDANCE_LABELS.EXCUSED.label, value: summary.excused, color: toneColors.info.fg },
-              { label: ATTENDANCE_LABELS.ABSENT.label, value: summary.absent, color: toneColors.danger.fg },
-            ]}
-            centerValue={score.toFixed(1)}
-            centerLabel="điểm CC"
-          />
-          <View style={styles.legend}>
-            {(['PRESENT', 'LATE', 'EXCUSED', 'ABSENT'] as const).map(key => (
-              <View key={key} style={styles.legendRow}>
-                <View style={[styles.dot, { backgroundColor: toneColors[ATTENDANCE_LABELS[key].tone].fg }]} />
-                <AppText variant="caption" secondary style={styles.flex}>
-                  {ATTENDANCE_LABELS[key].label}
-                </AppText>
-                <AppText variant="captionStrong">
-                  {key === 'PRESENT'
-                    ? summary.present
-                    : key === 'LATE'
-                    ? summary.late
-                    : key === 'EXCUSED'
-                    ? summary.excused
-                    : summary.absent}
-                </AppText>
-              </View>
-            ))}
-          </View>
-        </View>
+        {/* DonutChart đã kèm chú thích; không thêm chú thích thứ hai (gây vỡ bố cục) */}
+        <DonutChart
+          size={110}
+          segments={[
+            { label: ATTENDANCE_LABELS.PRESENT.label, value: summary.present, color: toneColors.success.fg },
+            { label: ATTENDANCE_LABELS.LATE.label, value: summary.late, color: toneColors.warning.fg },
+            { label: ATTENDANCE_LABELS.EXCUSED.label, value: summary.excused, color: toneColors.info.fg },
+            { label: ATTENDANCE_LABELS.ABSENT.label, value: summary.absent, color: toneColors.danger.fg },
+          ]}
+          centerValue={score.toFixed(1)}
+          centerLabel="điểm CC"
+        />
         <AppText variant="small" muted style={styles.formula}>
           Điểm chuyên cần = 10 − 1 × buổi vắng − 0,5 × (đi muộn + nghỉ có phép)
         </AppText>
@@ -112,10 +92,6 @@ export function StudentAttendanceTab({ courseId }: { courseId: string }) {
 const styles = StyleSheet.create({
   root: { gap: spacing.md },
   flex: { flex: 1 },
-  summary: { flexDirection: 'row', alignItems: 'center', gap: spacing.lg },
-  legend: { flex: 1, gap: spacing.sm },
-  legendRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-  dot: { width: 10, height: 10, borderRadius: 5 },
   formula: { marginTop: spacing.md },
   record: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.lg },
   week: { width: 44, alignItems: 'center', backgroundColor: colors.background, borderRadius: 10, paddingVertical: 4 },

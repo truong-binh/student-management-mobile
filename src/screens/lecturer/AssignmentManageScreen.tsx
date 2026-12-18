@@ -128,9 +128,9 @@ export function AssignmentManageScreen({ route, navigation }: AppScreenProps<'As
       </Card>
 
       <View style={styles.tiles}>
-        <StatTile label="Đã nộp" value={`${list.length}/${total}`} icon={Users} tone="primary" />
-        <StatTile label="Đã chấm" value={graded} icon={Trophy} tone="success" />
-        <StatTile label="Phúc khảo chờ" value={pendingAppeals} icon={MessageSquareReply} tone="warning" />
+        <StatTile label="Đã nộp" value={`${list.length}/${total}`} icon={Users} />
+        <StatTile label="Đã chấm" value={graded} icon={Trophy} />
+        <StatTile label="Phúc khảo chờ" value={pendingAppeals} icon={MessageSquareReply} />
       </View>
 
       <ChipGroup<View_>
@@ -208,6 +208,11 @@ export function AssignmentManageScreen({ route, navigation }: AppScreenProps<'As
                         ) : null}
                         {s.status === 'LATE' ? <Badge label="Nộp muộn" tone="danger" /> : null}
                       </View>
+                      {appeal !== 'NONE' && s.studentFeedback?.content ? (
+                        <AppText variant="small" secondary numberOfLines={2} style={styles.appealSnippet}>
+                          “{s.studentFeedback.content}”
+                        </AppText>
+                      ) : null}
                     </View>
                     {done ? (
                       <AppText variant="h3" color={colors.primary}>
@@ -237,4 +242,5 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingVertical: spacing.xs },
   padded: { padding: spacing.lg },
   badgesRow: { flexDirection: 'row', gap: spacing.xs, marginTop: 4, flexWrap: 'wrap' },
+  appealSnippet: { marginTop: 4, fontStyle: 'italic' },
 });

@@ -30,6 +30,7 @@ export function LecturerAppealsScreen({ navigation }: AppScreenProps<'LecturerAp
   const overview = useLecturerOverview();
   const [filter, setFilter] = useState<Filter>('PENDING');
   const [courseFilter, setCourseFilter] = useState('all');
+  const [assignmentFilter, setAssignmentFilter] = useState('all');
   const [keyword, setKeyword] = useState('');
   const [refreshing, setRefreshing] = useState(false);
 
@@ -60,13 +61,27 @@ export function LecturerAppealsScreen({ navigation }: AppScreenProps<'LecturerAp
       if (courseFilter !== 'all' && r.assignment.course._id !== courseFilter) {
         return false;
       }
+      if (assignmentFilter !== 'all' && r.assignment._id !== assignmentFilter) {
+        return false;
+      }
       const st = studentOf(r.submission);
       return (
         !q ||
         normalizeSearch(`${st?.fullName ?? ''} ${st?.userCode ?? ''} ${r.assignment.title} ${r.submission.studentFeedback?.content ?? ''}`).includes(q)
       );
     });
-  }, [rows, filter, courseFilter, keyword]);
+  }, [rows, filter, courseFilter, assignmentFilter, keyword]);
+
+  // Lọc theo bài tập (như Web): chỉ các bài của lớp đang chọn có phúc khảo
+  const assignmentOptions = useMemo(() => {
+    const seen = new Map<string, string>();
+    rows.forEach(r => {
+      if (courseFilter === 'all' || r.assignment.course._id === courseFilter) {
+        seen.set(r.assignment._id, r.assignment.title);
+      }
+    });
+    return [...seen].map(([value, label]) => ({ value, label }));
+  }, [rows, courseFilter]);
 
   const onRefresh = async () => {
     setRefreshing(true);
@@ -89,8 +104,8 @@ export function LecturerAppealsScreen({ navigation }: AppScreenProps<'LecturerAp
       ListHeaderComponent={
         <View style={styles.header}>
           <View style={styles.tiles}>
-            <StatTile label="Chưa trả lời" value={pending} icon={Hourglass} tone="warning" />
-            <StatTile label="Đã trả lời" value={resolved} icon={CircleCheck} tone="success" />
+            <StatTile label="Chưa trả lời" value={pending} icon={Hourglass} />
+            <StatTile label="Đã trả lời" value={resolved} icon={CircleCheck} />
           </View>
           <SearchBar value={keyword} onChangeText={setKeyword} placeholder="Tìm sinh viên, bài tập, nội dung" />
           <ChipGroup<Filter>
@@ -105,8 +120,18 @@ export function LecturerAppealsScreen({ navigation }: AppScreenProps<'LecturerAp
           {overview.courses.length > 1 ? (
             <ChipGroup
               value={courseFilter}
-              onChange={setCourseFilter}
+              onChange={v => {
+                setCourseFilter(v);
+                setAssignmentFilter('all');
+              }}
               options={[{ value: 'all', label: 'Tất cả lớp' }, ...overview.courses.map(c => ({ value: c._id, label: c.courseCode }))]}
+            />
+          ) : null}
+          {assignmentOptions.length > 1 ? (
+            <ChipGroup
+              value={assignmentFilter}
+              onChange={setAssignmentFilter}
+              options={[{ value: 'all', label: 'Tất cả bài tập' }, ...assignmentOptions]}
             />
           ) : null}
           {loading ? <ListSkeleton rows={4} /> : null}
@@ -155,7 +180,7 @@ export function LecturerAppealsScreen({ navigation }: AppScreenProps<'LecturerAp
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: colors.background },
+  root: { flex: 1 },
   list: { padding: spacing.lg, gap: spacing.md, paddingBottom: spacing.xxxl },
   header: { gap: spacing.md },
   tiles: { flexDirection: 'row', gap: spacing.md },

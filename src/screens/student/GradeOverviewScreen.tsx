@@ -87,9 +87,9 @@ export function GradeOverviewScreen({ navigation }: AppScreenProps<'GradeOvervie
       ListHeaderComponent={
         <View style={styles.header}>
           <View style={styles.tiles}>
-            <StatTile label="Điểm TB" value={avg === null ? '—' : avg.toFixed(2)} icon={Star} tone="primary" />
-            <StatTile label="Cao nhất" value={highest === null ? '—' : formatScore(highest)} icon={Trophy} tone="warning" />
-            <StatTile label="Đã chấm" value={filtered.length} icon={ChartColumn} tone="success" />
+            <StatTile label="Điểm TB" value={avg === null ? '—' : avg.toFixed(2)} icon={Star} />
+            <StatTile label="Cao nhất" value={highest === null ? '—' : formatScore(highest)} icon={Trophy} />
+            <StatTile label="Đã chấm" value={filtered.length} icon={ChartColumn} />
           </View>
           <SearchBar value={keyword} onChangeText={setKeyword} placeholder="Tìm bài tập hoặc môn học" />
           {courseOptions.length > 2 ? <ChipGroup value={courseFilter} onChange={setCourseFilter} options={courseOptions} /> : null}
@@ -148,7 +148,7 @@ export function GradeOverviewScreen({ navigation }: AppScreenProps<'GradeOvervie
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: colors.background },
+  root: { flex: 1 },
   list: { padding: spacing.lg, gap: spacing.md, paddingBottom: spacing.xxxl },
   header: { gap: spacing.md },
   tiles: { flexDirection: 'row', gap: spacing.sm },
