@@ -5,15 +5,13 @@ import { colors, radius, spacing } from '../../theme';
 import type { Course } from '../../types/models';
 import { lecturerName } from '../../utils/entity';
 import { AppText } from '../ui/AppText';
-import { courseAccent } from '../CourseCard';
 
 /** Banner thông tin lớp học phần, dùng chung cho SV và GV. */
 export function CourseHeader({ course, extra }: { course: Course; extra?: React.ReactNode }) {
   const [expanded, setExpanded] = useState(false);
-  const accent = courseAccent(course.courseCode ?? '');
   const lecturer = lecturerName(course);
   return (
-    <View style={[styles.banner, { backgroundColor: accent }]}>
+    <View style={styles.banner}>
       <View style={styles.circle} />
       <View style={styles.codeRow}>
         <View style={styles.code}>
@@ -22,7 +20,7 @@ export function CourseHeader({ course, extra }: { course: Course; extra?: React.
           </AppText>
         </View>
         {course.semester ? (
-          <AppText variant="caption" color="#E5ECFF">
+          <AppText variant="caption" color="#FDE2E2">
             {course.semester}
           </AppText>
         ) : null}
@@ -33,22 +31,22 @@ export function CourseHeader({ course, extra }: { course: Course; extra?: React.
       <View style={styles.metaRow}>
         {lecturer ? (
           <View style={styles.meta}>
-            <UserRound size={14} color="#E5ECFF" />
-            <AppText variant="caption" color="#E5ECFF">
+            <UserRound size={14} color="#FDE2E2" />
+            <AppText variant="caption" color="#FDE2E2">
               {lecturer}
             </AppText>
           </View>
         ) : null}
         <View style={styles.meta}>
-          <BookMarked size={14} color="#E5ECFF" />
-          <AppText variant="caption" color="#E5ECFF">
+          <BookMarked size={14} color="#FDE2E2" />
+          <AppText variant="caption" color="#FDE2E2">
             {course.credits} tín chỉ
           </AppText>
         </View>
         {course.gradeComponents?.length ? (
           <View style={styles.meta}>
-            <CalendarRange size={14} color="#E5ECFF" />
-            <AppText variant="caption" color="#E5ECFF">
+            <CalendarRange size={14} color="#FDE2E2" />
+            <AppText variant="caption" color="#FDE2E2">
               {course.gradeComponents.length} đầu điểm
             </AppText>
           </View>
@@ -63,7 +61,7 @@ export function CourseHeader({ course, extra }: { course: Course; extra?: React.
           <AppText variant="caption" color={colors.textInverse} numberOfLines={expanded ? undefined : 2} style={styles.flex}>
             {course.description}
           </AppText>
-          {expanded ? <ChevronUp size={16} color="#E5ECFF" /> : <ChevronDown size={16} color="#E5ECFF" />}
+          {expanded ? <ChevronUp size={16} color="#FDE2E2" /> : <ChevronDown size={16} color="#FDE2E2" />}
         </Pressable>
       ) : null}
       {extra}
@@ -73,7 +71,7 @@ export function CourseHeader({ course, extra }: { course: Course; extra?: React.
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  banner: { borderRadius: radius.xl, padding: spacing.xl, gap: spacing.sm, overflow: 'hidden' },
+  banner: { backgroundColor: colors.primary, borderRadius: radius.xl, padding: spacing.xl, gap: spacing.sm, overflow: 'hidden' },
   circle: {
     position: 'absolute',
     width: 180,

@@ -191,8 +191,8 @@ const styles = StyleSheet.create({
     borderRadius: radius.md,
     borderWidth: 1.5,
     borderStyle: 'dashed',
-    borderColor: '#B9C8F5',
-    backgroundColor: '#F7F9FF',
+    borderColor: '#F2B8B8',
+    backgroundColor: '#FFF8F8',
   },
   dropIcon: {
     width: 40,

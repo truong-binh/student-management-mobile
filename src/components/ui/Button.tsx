@@ -23,7 +23,7 @@ export interface ButtonProps {
 
 const VARIANTS: Record<Variant, { bg: string; fg: string; border: string; pressed: string }> = {
   primary: { bg: colors.primary, fg: colors.textInverse, border: colors.primary, pressed: colors.primaryDark },
-  secondary: { bg: colors.primarySoft, fg: colors.primary, border: colors.primarySoft, pressed: '#D7E2FB' },
+  secondary: { bg: colors.primarySoft, fg: colors.primary, border: colors.primarySoft, pressed: colors.primaryTint },
   outline: { bg: colors.surface, fg: colors.text, border: colors.border, pressed: colors.surfaceMuted },
   ghost: { bg: 'transparent', fg: colors.primary, border: 'transparent', pressed: colors.primarySoft },
   danger: { bg: colors.danger, fg: colors.textInverse, border: colors.danger, pressed: '#B91C1C' },

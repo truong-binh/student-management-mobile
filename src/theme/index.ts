@@ -1,18 +1,19 @@
 import { Platform, TextStyle, ViewStyle } from 'react-native';
 
 export const colors = {
-  primary: '#2453D6',
-  primaryDark: '#1A3BA0',
-  primarySoft: '#E8EEFD',
-  navy: '#14213D',
+  // Đỏ thương hiệu PTIT, khớp với bản Web (brandb.base = #b71c1c)
+  primary: '#B71C1C',
+  primaryDark: '#951515',
+  primarySoft: '#FDEDED',
+  primaryTint: '#FEE2E2',
   accent: '#F97316',
   accentSoft: '#FFF1E6',
 
-  background: '#F4F6FB',
+  background: '#F7F5F5',
   surface: '#FFFFFF',
   surfaceMuted: '#F8FAFC',
-  border: '#E3E8F0',
-  divider: '#EEF1F6',
+  border: '#E2E8F0',
+  divider: '#EEF1F4',
 
   text: '#0F172A',
   textSecondary: '#475569',
@@ -29,6 +30,12 @@ export const colors = {
   infoSoft: '#E3F3FB',
   purple: '#7C3AED',
   purpleSoft: '#F1EAFE',
+
+  // Bảng màu biểu đồ của bản Web
+  chartRed: '#E53E3E',
+  chartBlue: '#4299E1',
+  chartTeal: '#38B2AC',
+  chartAmber: '#D69E2E',
 
   overlay: 'rgba(15, 23, 42, 0.45)',
   skeleton: '#E9EDF3',

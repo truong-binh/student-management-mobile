@@ -124,7 +124,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
   },
   fieldMultiline: { alignItems: 'flex-start', paddingVertical: spacing.sm },
-  focused: { backgroundColor: '#FBFCFF' },
+  focused: { backgroundColor: '#FFFCFC' },
   icon: { marginRight: spacing.sm },
   input: {
     flex: 1,

@@ -197,7 +197,7 @@ const styles = StyleSheet.create({
   segmented: {
     flexGrow: 1,
     flexDirection: 'row',
-    backgroundColor: '#E9EEF7',
+    backgroundColor: '#F1EEEE',
     borderRadius: radius.md,
     padding: 4,
   },
@@ -211,7 +211,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.sm,
   },
   segmentActive: { backgroundColor: colors.surface },
-  track: { backgroundColor: '#E6EBF3', overflow: 'hidden', width: '100%' },
+  track: { backgroundColor: '#EDE8E8', overflow: 'hidden', width: '100%' },
   fill: { height: '100%' },
   switchRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingVertical: spacing.xs },
 });

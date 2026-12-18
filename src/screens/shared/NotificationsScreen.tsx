@@ -191,7 +191,7 @@ export function NotificationsScreen() {
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: colors.background },
+  safe: { flex: 1 },
   flex: { flex: 1 },
   header: {
     flexDirection: 'row',
@@ -210,7 +210,7 @@ const styles = StyleSheet.create({
     borderWidth: StyleSheet.hairlineWidth,
     borderColor: colors.border,
   },
-  unread: { backgroundColor: '#F5F8FF', borderColor: '#CBD8FA' },
+  unread: { backgroundColor: '#FFF5F5', borderColor: '#F8CACA' },
   pressed: { opacity: 0.9 },
   itemTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   title: { marginTop: spacing.sm, marginBottom: 2 },
