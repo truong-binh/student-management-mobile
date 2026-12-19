@@ -2,21 +2,46 @@ import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Bot, CircleCheck, Lightbulb, TriangleAlert } from 'lucide-react-native';
 import { colors, radius, spacing } from '../theme';
-import type { AIFeedbackData } from '../types/models';
+import type { AIFeedbackData, SubmissionFile } from '../types/models';
+import { pickCodeFile } from '../utils/codeReview';
+import { AICodeReview } from './AICodeReview';
 import { AppText } from './ui/AppText';
 import { Card } from './ui/Card';
 import { EmptyState } from './ui/States';
 
-/** Nhận xét AI có cấu trúc: tóm tắt, điểm mạnh, lỗi (vị trí/dòng/đoạn mã/gợi ý sửa), nhận xét chung. */
-export function AIFeedbackView({ data, text }: { data?: AIFeedbackData | null; text?: string | null }) {
-  if (!data && !text) {
-    return <EmptyState compact icon={Bot} title="Chưa có nhận xét" description="Nhận xét sẽ có sau khi bài được chấm." />;
-  }
+/**
+ * Nhận xét AI có cấu trúc: tóm tắt, điểm mạnh, lỗi (vị trí/dòng/đoạn mã/gợi ý sửa), nhận xét chung.
+ * Có file mã nguồn trong bài nộp → lỗi hiện dạng review từng dòng code như bản Web.
+ */
+export function AIFeedbackView({
+  data,
+  text,
+  files,
+  fileUrl,
+  fileName,
+}: {
+  data?: AIFeedbackData | null;
+  text?: string | null;
+  files?: SubmissionFile[];
+  fileUrl?: string;
+  fileName?: string;
+}) {
+  const codeFile = pickCodeFile(files, fileUrl, fileName);
   if (!data) {
+    // Chưa có nhận xét có cấu trúc: vẫn cho xem mã nguồn bài nộp (như khung "Nội dung mã nguồn" của bản Web)
     return (
-      <Card>
-        <AppText selectable>{text}</AppText>
-      </Card>
+      <View style={styles.root}>
+        {text ? (
+          <Card>
+            <AppText selectable>{text}</AppText>
+          </Card>
+        ) : (
+          <EmptyState compact icon={Bot} title="Chưa có nhận xét" description="Nhận xét sẽ có sau khi bài được chấm." />
+        )}
+        {codeFile ? (
+          <AICodeReview title="Nội dung mã nguồn" fileUrl={codeFile.url} fileName={codeFile.name} errors={[]} fallback={null} />
+        ) : null}
+      </View>
     );
   }
   return (
@@ -48,40 +73,18 @@ export function AIFeedbackView({ data, text }: { data?: AIFeedbackData | null; t
           ))}
         </Card>
       ) : null}
-      {data.errors?.length ? (
-        <Card>
-          <View style={styles.head}>
-            <TriangleAlert size={18} color={colors.warning} />
-            <AppText variant="h3">Lỗi cần khắc phục ({data.errors.length})</AppText>
-          </View>
-          {data.errors.map((e, i) => (
-            <View key={i} style={styles.error}>
-              {e.location || e.line ? (
-                <AppText variant="captionStrong" color={colors.warning}>
-                  {[e.location, e.line ? `dòng ${e.line}` : null].filter(Boolean).join(' · ')}
-                </AppText>
-              ) : null}
-              {e.snippet ? (
-                <View style={styles.code}>
-                  <AppText variant="small" style={styles.mono} selectable>
-                    {e.snippet}
-                  </AppText>
-                </View>
-              ) : null}
-              {e.issue ? <AppText selectable>{e.issue}</AppText> : null}
-              {e.suggestion ? (
-                <View style={styles.suggest}>
-                  <Lightbulb size={14} color={colors.info} />
-                  <AppText variant="caption" color={colors.info} style={styles.flex} selectable>
-                    {e.suggestion}
-                  </AppText>
-                </View>
-              ) : null}
-            </View>
-          ))}
-        </Card>
+      {codeFile ? (
+        <AICodeReview
+          fileUrl={codeFile.url}
+          fileName={codeFile.name}
+          errors={data.errors ?? []}
+          summary={data.feedback}
+          fallback={data.errors?.length ? <ErrorList errors={data.errors} /> : null}
+        />
+      ) : data.errors?.length ? (
+        <ErrorList errors={data.errors} />
       ) : null}
-      {data.feedback ? (
+      {data.feedback && !codeFile ? (
         <Card>
           <AppText variant="h3">Nhận xét chung</AppText>
           <AppText selectable style={styles.body}>
@@ -90,6 +93,43 @@ export function AIFeedbackView({ data, text }: { data?: AIFeedbackData | null; t
         </Card>
       ) : null}
     </View>
+  );
+}
+
+/** Danh sách lỗi dạng thẻ (khi bài nộp không có file mã nguồn hoặc không đọc được). */
+function ErrorList({ errors }: { errors: NonNullable<AIFeedbackData['errors']> }) {
+  return (
+    <Card>
+      <View style={styles.head}>
+        <TriangleAlert size={18} color={colors.warning} />
+        <AppText variant="h3">Lỗi cần khắc phục ({errors.length})</AppText>
+      </View>
+      {errors.map((e, i) => (
+        <View key={i} style={styles.error}>
+          {e.location || e.line ? (
+            <AppText variant="captionStrong" color={colors.warning}>
+              {[e.location, e.line ? `dòng ${e.line}` : null].filter(Boolean).join(' · ')}
+            </AppText>
+          ) : null}
+          {e.snippet ? (
+            <View style={styles.code}>
+              <AppText variant="small" style={styles.mono} selectable>
+                {e.snippet}
+              </AppText>
+            </View>
+          ) : null}
+          {e.issue ? <AppText selectable>{e.issue}</AppText> : null}
+          {e.suggestion ? (
+            <View style={styles.suggest}>
+              <Lightbulb size={14} color={colors.info} />
+              <AppText variant="caption" color={colors.info} style={styles.flex} selectable>
+                {e.suggestion}
+              </AppText>
+            </View>
+          ) : null}
+        </View>
+      ))}
+    </Card>
   );
 }
 

@@ -2,7 +2,7 @@ import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Calendar, CalendarClock, Clock, MessageSquareReply } from 'lucide-react-native';
 import { AIFeedbackView } from '../../components/AIFeedbackView';
-import { SubmissionFiles } from '../../components/FileViews';
+import { FileTile, SubmissionFiles } from '../../components/FileViews';
 import { AppText } from '../../components/ui/AppText';
 import { Badge } from '../../components/ui/Badge';
 import { Callout, InfoRow } from '../../components/ui/Blocks';
@@ -102,6 +102,22 @@ export function AssignmentResultScreen({ route, navigation }: AppScreenProps<'As
         ) : null}
       </Card>
 
+      {a.description || a.fileUrl ? (
+        <Card>
+          <AppText variant="h3">Thông tin bài tập</AppText>
+          {a.description ? (
+            <AppText selectable secondary style={styles.desc}>
+              {a.description}
+            </AppText>
+          ) : null}
+          {a.fileUrl ? (
+            <View style={styles.assignmentFile}>
+              <FileTile name="" url={a.fileUrl} meta="Tệp đề bài · chạm để mở hoặc tải về" />
+            </View>
+          ) : null}
+        </Card>
+      ) : null}
+
       <View style={styles.section}>
         <SectionHeader title="Bài đã nộp" />
         <SubmissionFiles files={submission.files} fileUrl={submission.fileUrl} fileName={submission.fileName} />
@@ -110,7 +126,13 @@ export function AssignmentResultScreen({ route, navigation }: AppScreenProps<'As
       <View style={styles.section}>
         <SectionHeader title="Nhận xét chi tiết" subtitle="Do AI tạo, giảng viên có thể điều chỉnh điểm" />
         {graded ? (
-          <AIFeedbackView data={submission.aiFeedbackData} text={submission.aiFeedback} />
+          <AIFeedbackView
+          data={submission.aiFeedbackData}
+          text={submission.aiFeedback}
+          files={submission.files}
+          fileUrl={submission.fileUrl}
+          fileName={submission.fileName}
+        />
         ) : (
           <Callout tone="info">Bài của bạn chưa được chấm. Kết quả và nhận xét sẽ hiển thị tại đây.</Callout>
         )}
@@ -125,4 +147,6 @@ const styles = StyleSheet.create({
   info: { marginTop: spacing.md },
   appeal: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, marginTop: spacing.sm },
   section: { gap: spacing.sm },
+  desc: { marginTop: spacing.sm, lineHeight: 22 },
+  assignmentFile: { marginTop: spacing.md },
 });
