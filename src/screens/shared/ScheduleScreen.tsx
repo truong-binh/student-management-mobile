@@ -7,6 +7,7 @@ import { CalendarCheck, CalendarX2, ChevronLeft, ChevronRight, Clock } from 'luc
 import { AppText } from '../../components/ui/AppText';
 import { Badge } from '../../components/ui/Badge';
 import { Card } from '../../components/ui/Card';
+import { ProgressBar } from '../../components/ui/Controls';
 import { IconButton } from '../../components/ui/Layout';
 import { EmptyState, ErrorState, ListSkeleton } from '../../components/ui/States';
 import { courseAccent } from '../../components/CourseCard';
@@ -28,6 +29,10 @@ interface CalendarEvent {
   tone: Tone;
   status: string;
   detail?: string;
+  /** GV: tỉ lệ đã nộp (0–1), hiện thanh tiến độ như Web. */
+  progress?: number;
+  /** SV: mô tả bài tập, hiện ở mục "Ghi chú" như Web. */
+  note?: string;
 }
 
 const WEEKDAYS = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
@@ -59,6 +64,7 @@ function StudentSchedule() {
         dueDate: item.dueDate,
         tone: STUDENT_STATE[item.state].tone,
         status: STUDENT_STATE[item.state].label,
+        note: item.description?.trim() || undefined,
       })),
     [overview.items],
   );
@@ -78,6 +84,8 @@ function LecturerSchedule() {
       const subs = overview.submissionsByAssignment[a._id] ?? [];
       const total = overview.studentCounts[a.course._id] ?? 0;
       const closed = dayjs(a.dueDate).isBefore(now);
+      // Như Web: đủ bài nộp → "Hoàn tất"; hết hạn → "Đã đóng"
+      const done = total > 0 && subs.length >= total;
       return {
         id: a._id,
         courseId: a.course._id,
@@ -85,9 +93,10 @@ function LecturerSchedule() {
         courseName: a.course.courseName,
         title: a.title,
         dueDate: a.dueDate,
-        tone: closed ? 'neutral' : 'primary',
-        status: closed ? 'Đã đóng' : 'Đang mở',
+        tone: done ? 'success' : closed ? 'neutral' : 'primary',
+        status: done ? 'Hoàn tất' : closed ? 'Đã đóng' : 'Đang mở',
         detail: `${subs.length}/${total} bài đã nộp`,
+        progress: total ? subs.length / total : 0,
       };
     });
   }, [overview.assignments, overview.submissionsByAssignment, overview.studentCounts]);
@@ -275,6 +284,24 @@ function ScheduleView({ lecturer, data }: { lecturer: boolean; data: ScheduleDat
                   </View>
                   <Badge label={event.status} tone={event.tone} />
                 </View>
+                {event.progress !== undefined ? (
+                  <View style={styles.eventProgress}>
+                    <ProgressBar value={event.progress} tone="success" height={6} />
+                    <AppText variant="small" secondary>
+                      {Math.round(event.progress * 100)}% đã nộp
+                    </AppText>
+                  </View>
+                ) : null}
+                {event.note ? (
+                  <View style={styles.note}>
+                    <AppText variant="small" muted>
+                      Ghi chú
+                    </AppText>
+                    <AppText variant="caption" secondary numberOfLines={3}>
+                      {event.note}
+                    </AppText>
+                  </View>
+                ) : null}
               </Card>
             );
           })
@@ -285,7 +312,7 @@ function ScheduleView({ lecturer, data }: { lecturer: boolean; data: ScheduleDat
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: colors.background },
+  safe: { flex: 1 },
   content: { padding: spacing.lg, gap: spacing.md, paddingBottom: spacing.xxxl },
   flex: { flex: 1 },
   flexCenter: { flex: 1, alignItems: 'center' },
@@ -302,4 +329,6 @@ const styles = StyleSheet.create({
   eventTop: { flexDirection: 'row', gap: spacing.md, alignItems: 'flex-start' },
   bar: { width: 4, alignSelf: 'stretch', borderRadius: radius.pill },
   eventMeta: { flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 4, flexWrap: 'wrap' },
+  eventProgress: { marginTop: spacing.sm, gap: 4 },
+  note: { marginTop: spacing.sm, gap: 2, paddingTop: spacing.sm, borderTopWidth: 1, borderTopColor: colors.divider },
 });

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Alert, StyleSheet, View } from 'react-native';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { MessageSquare, MessageSquareReply, Send, Undo2 } from 'lucide-react-native';
+import { Bot, MessageSquare, MessageSquareReply, Send, Undo2 } from 'lucide-react-native';
 import { submissionsApi } from '../../api/assignments';
 import { AppText } from '../../components/ui/AppText';
 import { Badge } from '../../components/ui/Badge';
@@ -17,7 +17,14 @@ import type { AppScreenProps } from '../../navigation/types';
 import { colors, radius, spacing } from '../../theme';
 import { formatDateTime } from '../../utils/date';
 import { formatScore, isGraded } from '../../utils/grade';
+import { reviewLine, reviewSeverity } from '../../utils/codeReview';
 import { toast } from '../../utils/toast';
+
+const SEVERITY_TAG = {
+  error: { label: 'LỖI', tone: 'danger' },
+  warning: { label: 'CẢNH BÁO', tone: 'warning' },
+  suggestion: { label: 'GỢI Ý', tone: 'success' },
+} as const;
 
 export function GradeAppealScreen({ route, navigation }: AppScreenProps<'GradeAppeal'>) {
   const { courseId, assignmentId } = route.params;
@@ -69,6 +76,8 @@ export function GradeAppealScreen({ route, navigation }: AppScreenProps<'GradeAp
 
   const status = submission.feedbackStatus ?? 'NONE';
   const sent = status !== 'NONE';
+  // Tóm tắt nhận xét AI (tối đa 5 lỗi) như trang phúc khảo bản Web
+  const ai = submission.aiFeedbackData;
 
   const submit = () => {
     const value = content.trim();
@@ -113,13 +122,55 @@ export function GradeAppealScreen({ route, navigation }: AppScreenProps<'GradeAp
             <Badge label={APPEAL_STUDENT_LABELS[status].label} tone={APPEAL_STUDENT_LABELS[status].tone} />
           </View>
         ) : null}
-        <Button
-          title="Xem kết quả chấm chi tiết"
-          variant="ghost"
-          size="sm"
-          onPress={() => navigation.navigate('AssignmentResult', { courseId, assignmentId })}
-        />
+        <View style={styles.links}>
+          <Button
+            title="Xem kết quả chấm chi tiết"
+            variant="ghost"
+            size="sm"
+            onPress={() => navigation.navigate('AssignmentResult', { courseId, assignmentId })}
+          />
+          <Button
+            title="Xem bảng điểm học phần"
+            variant="ghost"
+            size="sm"
+            onPress={() => navigation.navigate('StudentCourse', { courseId, tab: 'grades' })}
+          />
+        </View>
       </Card>
+
+      {ai && (ai.summary || ai.errors?.length) ? (
+        <Card>
+          <View style={styles.head}>
+            <Bot size={18} color={colors.primary} />
+            <AppText variant="h3">Nhận xét của AI</AppText>
+          </View>
+          {ai.summary ? (
+            <AppText variant="caption" secondary style={styles.aiSummary}>
+              {ai.summary}
+            </AppText>
+          ) : null}
+          {(ai.errors ?? []).slice(0, 5).map((e, i) => {
+            const tag = SEVERITY_TAG[reviewSeverity(e)];
+            const line = reviewLine(e);
+            return (
+              <View key={i} style={styles.aiItem}>
+                <View style={styles.aiItemHead}>
+                  <Badge label={tag.label} tone={tag.tone} />
+                  <AppText variant="small" muted numberOfLines={1} style={styles.flex}>
+                    {e.location || (line ? `Dòng ${line}` : 'Toàn bài')}
+                  </AppText>
+                </View>
+                <AppText variant="caption">{e.issue}</AppText>
+              </View>
+            );
+          })}
+          {(ai.errors?.length ?? 0) > 5 ? (
+            <AppText variant="small" muted style={styles.aiMore}>
+              Còn {(ai.errors?.length ?? 0) - 5} nhận xét khác trong trang kết quả chi tiết.
+            </AppText>
+          ) : null}
+        </Card>
+      ) : null}
 
       {sent ? (
         <>
@@ -216,4 +267,10 @@ const styles = StyleSheet.create({
   hint: { marginTop: 4, marginBottom: spacing.md },
   textarea: { minHeight: 160, textAlignVertical: 'top' },
   italic: { fontStyle: 'italic' },
+  flex: { flex: 1 },
+  links: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs, marginTop: spacing.sm },
+  aiSummary: { marginTop: spacing.sm },
+  aiItem: { marginTop: spacing.md, gap: 4 },
+  aiItemHead: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  aiMore: { marginTop: spacing.md },
 });

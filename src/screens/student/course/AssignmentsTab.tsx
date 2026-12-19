@@ -6,11 +6,12 @@ import { ClipboardList, Clock } from 'lucide-react-native';
 import { AppText } from '../../../components/ui/AppText';
 import { Badge } from '../../../components/ui/Badge';
 import { Card } from '../../../components/ui/Card';
-import { ChipGroup } from '../../../components/ui/Controls';
+import { ChipGroup, Segmented } from '../../../components/ui/Controls';
 import { EmptyState, ErrorState, ListSkeleton } from '../../../components/ui/States';
 import { StudentAssignmentState, studentAssignmentState } from '../../../hooks/overview';
 import { useCourseAssignments, useMySubmissions, useSubmissionByAssignment } from '../../../hooks/queries';
 import type { AppStackParamList } from '../../../navigation/types';
+import type { Submission } from '../../../types/models';
 import { colors, spacing, Tone } from '../../../theme';
 import { dayjs, formatDateTime, relativeDeadline } from '../../../utils/date';
 import { formatScore } from '../../../utils/grade';
@@ -30,6 +31,8 @@ export function StudentAssignmentsTab({ courseId }: { courseId: string }) {
   const submissions = useMySubmissions();
   const byAssignment = useSubmissionByAssignment(submissions.data);
   const [filter, setFilter] = useState<Filter>('all');
+  // Sắp xếp như Web: Mới nhất (giao gần đây) / Gần hạn nhất
+  const [sort, setSort] = useState<'latest' | 'due'>('latest');
 
   const items = useMemo(() => {
     const now = Date.now();
@@ -38,8 +41,12 @@ export function StudentAssignmentsTab({ courseId }: { courseId: string }) {
         const submission = byAssignment[a._id] ?? null;
         return { ...a, submission, state: studentAssignmentState(a, submission, now) };
       })
-      .sort((a, b) => dayjs(b.dueDate).valueOf() - dayjs(a.dueDate).valueOf());
-  }, [assignments.data, byAssignment]);
+      .sort((a, b) =>
+        sort === 'due'
+          ? dayjs(a.dueDate).valueOf() - dayjs(b.dueDate).valueOf()
+          : dayjs(b.createdAt ?? b.dueDate).valueOf() - dayjs(a.createdAt ?? a.dueDate).valueOf(),
+      );
+  }, [assignments.data, byAssignment, sort]);
 
   const counts = useMemo(() => {
     const c: Record<Filter, number> = { all: items.length, open: 0, submitted: 0, graded: 0, overdue: 0 };
@@ -78,6 +85,14 @@ export function StudentAssignmentsTab({ courseId }: { courseId: string }) {
           { value: 'overdue', label: 'Quá hạn', count: counts.overdue },
         ]}
       />
+      <Segmented
+        value={sort}
+        onChange={setSort}
+        options={[
+          { value: 'latest', label: 'Mới nhất' },
+          { value: 'due', label: 'Gần hạn nhất' },
+        ]}
+      />
       {filtered.length === 0 ? (
         <EmptyState compact icon={ClipboardList} title="Không có bài tập" description="Bài tập do giảng viên giao sẽ hiển thị tại đây." />
       ) : (
@@ -111,6 +126,11 @@ export function StudentAssignmentsTab({ courseId }: { courseId: string }) {
                   </AppText>
                 ) : null}
               </View>
+              {item.state === 'graded' && aiSnippet(item.submission) ? (
+                <AppText variant="small" secondary numberOfLines={2} style={styles.ai}>
+                  AI: {aiSnippet(item.submission)}
+                </AppText>
+              ) : null}
               <View style={styles.badges}>
                 <Badge label={meta.label} tone={meta.tone} />
                 {item.submission?.feedbackStatus === 'PENDING' ? <Badge label="Đang phúc khảo" tone="warning" /> : null}
@@ -123,10 +143,16 @@ export function StudentAssignmentsTab({ courseId }: { courseId: string }) {
   );
 }
 
+/** Một câu nhận xét AI ngắn để hiện trong danh sách (như Web). */
+function aiSnippet(submission: Submission | null): string {
+  return (submission?.aiFeedbackData?.summary || submission?.aiFeedback || '').trim();
+}
+
 const styles = StyleSheet.create({
   root: { gap: spacing.md },
   flex: { flex: 1 },
   row: { flexDirection: 'row', gap: spacing.md, alignItems: 'flex-start' },
   meta: { flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 4 },
   badges: { flexDirection: 'row', gap: spacing.sm, marginTop: spacing.sm, flexWrap: 'wrap' },
+  ai: { marginTop: spacing.sm, fontStyle: 'italic' },
 });
