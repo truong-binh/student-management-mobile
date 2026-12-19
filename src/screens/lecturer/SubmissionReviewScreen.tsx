@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Alert, StyleSheet, View } from 'react-native';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Bot, Clock, MessageSquare, PencilLine, Send } from 'lucide-react-native';
+import { Bot, Clock, MessageSquare, PencilLine, RefreshCw, Send } from 'lucide-react-native';
 import { submissionsApi } from '../../api/assignments';
 import { AIFeedbackView } from '../../components/AIFeedbackView';
 import { SubmissionFiles } from '../../components/FileViews';
@@ -107,8 +107,25 @@ export function SubmissionReviewScreen({ route, navigation }: AppScreenProps<'Su
       return;
     }
     setScoreError(undefined);
-    adjust.mutate(value);
+    Alert.alert(
+      'Xác nhận cập nhật điểm',
+      `${formatScore(submission.score)} → ${formatScore(value)} (${scoreLabel(value).label}). Sinh viên sẽ nhận được thông báo.`,
+      [
+        { text: 'Hủy', style: 'cancel' },
+        { text: 'Cập nhật', onPress: () => adjust.mutate(value) },
+      ],
+    );
   };
+
+  // Chấm lại bằng AI khi đã có điểm (bản Web cho phép bấm "AI Chấm" ở mọi bài đã nộp)
+  const confirmRegrade = () =>
+    Alert.alert('Chấm lại bằng AI?', 'AI sẽ chấm lại bài này và ghi đè điểm, nhận xét hiện tại.', [
+      { text: 'Hủy', style: 'cancel' },
+      { text: 'Chấm lại', onPress: () => gradeAI.mutate() },
+    ]);
+
+  const typedScore = Number(scoreText.replace(',', '.'));
+  const typedValid = scoreText.trim() !== '' && !Number.isNaN(typedScore) && typedScore >= 0 && typedScore <= maxScore;
 
   return (
     <Screen refreshing={query.isRefetching} onRefresh={() => query.refetch()} keyboard>
@@ -147,16 +164,27 @@ export function SubmissionReviewScreen({ route, navigation }: AppScreenProps<'Su
           </View>
         </View>
         {graded ? (
-          <Button
-            title="Điều chỉnh điểm"
-            icon={PencilLine}
-            variant="outline"
-            onPress={() => {
-              setScoreText(String(submission.score ?? ''));
-              setScoreError(undefined);
-              setScoreSheet(true);
-            }}
-          />
+          <View style={styles.actions}>
+            <Button
+              title="Điều chỉnh điểm"
+              icon={PencilLine}
+              variant="outline"
+              style={styles.flex}
+              onPress={() => {
+                setScoreText(String(submission.score ?? ''));
+                setScoreError(undefined);
+                setScoreSheet(true);
+              }}
+            />
+            <Button
+              title={gradeAI.isPending ? 'AI đang chấm…' : 'Chấm lại AI'}
+              icon={RefreshCw}
+              variant="secondary"
+              style={styles.flex}
+              loading={gradeAI.isPending}
+              onPress={confirmRegrade}
+            />
+          </View>
         ) : (
           <>
             <Callout tone="info" icon={Bot}>
@@ -223,7 +251,13 @@ export function SubmissionReviewScreen({ route, navigation }: AppScreenProps<'Su
 
       <View style={styles.section}>
         <SectionHeader title="Nhận xét của AI" />
-        <AIFeedbackView data={submission.aiFeedbackData} text={submission.aiFeedback} />
+        <AIFeedbackView
+          data={submission.aiFeedbackData}
+          text={submission.aiFeedback}
+          files={submission.files}
+          fileUrl={submission.fileUrl}
+          fileName={submission.fileName}
+        />
       </View>
 
       <Sheet
@@ -244,6 +278,21 @@ export function SubmissionReviewScreen({ route, navigation }: AppScreenProps<'Su
           autoFocus
           onSubmitEditing={submitScore}
         />
+        <View style={styles.liveLabel}>
+          <AppText variant="caption" secondary>
+            Xếp loại:
+          </AppText>
+          {typedValid ? (
+            <Badge label={scoreLabel(typedScore).label} tone={scoreLabel(typedScore).tone} />
+          ) : (
+            <AppText variant="caption" muted>
+              —
+            </AppText>
+          )}
+          <AppText variant="caption" muted style={styles.flex}>
+            Điểm cũ: {formatScore(submission.score)}
+          </AppText>
+        </View>
       </Sheet>
     </Screen>
   );
@@ -251,6 +300,8 @@ export function SubmissionReviewScreen({ route, navigation }: AppScreenProps<'Su
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
+  actions: { flexDirection: 'row', gap: spacing.sm },
+  liveLabel: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, marginTop: spacing.xs },
   studentRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   mt: { marginTop: spacing.md },
   scoreRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginVertical: spacing.md },

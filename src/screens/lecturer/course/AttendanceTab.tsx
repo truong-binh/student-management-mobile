@@ -9,7 +9,7 @@ import { Badge } from '../../../components/ui/Badge';
 import { Callout } from '../../../components/ui/Blocks';
 import { Button } from '../../../components/ui/Button';
 import { Card } from '../../../components/ui/Card';
-import { ChipGroup } from '../../../components/ui/Controls';
+import { ChipGroup, SearchBar } from '../../../components/ui/Controls';
 import { Divider } from '../../../components/ui/Layout';
 import { Sheet } from '../../../components/ui/Sheet';
 import { EmptyState, ErrorState, ListSkeleton } from '../../../components/ui/States';
@@ -18,6 +18,7 @@ import { qk } from '../../../hooks/queries';
 import { spacing, toneColors } from '../../../theme';
 import type { AttendanceImportResult, AttendanceStatus, PickedFile } from '../../../types/models';
 import { formatDate } from '../../../utils/date';
+import { normalizeSearch } from '../../../utils/text';
 import { asObject } from '../../../utils/entity';
 import { FILE_RULES } from '../../../utils/file';
 import { toast } from '../../../utils/toast';
@@ -45,6 +46,18 @@ export function LecturerAttendanceTab({ courseId }: { courseId: string }) {
       ),
     [query.data],
   );
+  // Tìm sinh viên theo tên / mã / lớp như bản Web
+  const [keyword, setKeyword] = useState('');
+  const visible = useMemo(() => {
+    const q = normalizeSearch(keyword.trim());
+    if (!q) {
+      return records;
+    }
+    return records.filter(r => {
+      const st = asObject<{ fullName?: string; userCode?: string; className?: string }>(r.student);
+      return normalizeSearch(`${st?.fullName ?? ''} ${st?.userCode ?? ''} ${st?.className ?? ''}`).includes(q);
+    });
+  }, [records, keyword]);
   const counts = useMemo(() => {
     const c: Record<AttendanceStatus, number> = { PRESENT: 0, LATE: 0, EXCUSED: 0, ABSENT: 0 };
     records.forEach(r => (c[r.status] += 1));
@@ -111,29 +124,36 @@ export function LecturerAttendanceTab({ courseId }: { courseId: string }) {
           description="Import file điểm danh Excel (mẫu của nhà trường) để cập nhật."
         />
       ) : (
-        <Card padded={false}>
-          {records.map((r, index) => {
-            const student = asObject<{ fullName?: string; userCode?: string; className?: string }>(r.student);
-            const meta = ATTENDANCE_LABELS[r.status];
-            return (
-              <View key={r._id}>
-                {index > 0 ? <Divider /> : null}
-                <View style={styles.row}>
-                  <View style={styles.flex}>
-                    <AppText variant="bodyStrong" numberOfLines={1}>
-                      {student?.fullName ?? '—'}
-                    </AppText>
-                    <AppText variant="caption" secondary>
-                      {student?.userCode ?? ''}
-                      {r.sessionDate ? ` · ${formatDate(r.sessionDate)}` : ''}
-                    </AppText>
+        <>
+          <SearchBar value={keyword} onChangeText={setKeyword} placeholder="Tìm theo tên, mã SV, lớp" />
+          {visible.length === 0 ? (
+            <EmptyState compact title="Không tìm thấy sinh viên" description="Thử từ khóa khác." />
+          ) : null}
+          <Card padded={false}>
+            {visible.map((r, index) => {
+              const student = asObject<{ fullName?: string; userCode?: string; className?: string }>(r.student);
+              const meta = ATTENDANCE_LABELS[r.status];
+              return (
+                <View key={r._id}>
+                  {index > 0 ? <Divider /> : null}
+                  <View style={styles.row}>
+                    <View style={styles.flex}>
+                      <AppText variant="bodyStrong" numberOfLines={1}>
+                        {student?.fullName ?? '—'}
+                      </AppText>
+                      <AppText variant="caption" secondary>
+                        {student?.userCode ?? ''}
+                        {student?.className ? ` · ${student.className}` : ''}
+                        {r.sessionDate ? ` · ${formatDate(r.sessionDate)}` : ''}
+                      </AppText>
+                    </View>
+                    <Badge label={meta.label} tone={meta.tone} />
                   </View>
-                  <Badge label={meta.label} tone={meta.tone} />
                 </View>
-              </View>
-            );
-          })}
-        </Card>
+              );
+            })}
+          </Card>
+        </>
       )}
 
       <Sheet
@@ -155,19 +175,28 @@ export function LecturerAttendanceTab({ courseId }: { courseId: string }) {
               onPress={() => importExcel.mutate()}
             />
           )
-        }>
+        }
+      >
         {result ? (
           <Callout tone={result.errors.length ? 'warning' : 'success'} title="Import điểm danh hoàn tất">
             {`Tổng bản ghi: ${result.total} · Tạo mới: ${result.created} · Cập nhật: ${result.updated}`}
-            {result.errors.length ? `\n${result.errors.length} lỗi, ví dụ: ${result.errors.slice(0, 3).join('; ')}` : ''}
+            {result.errors.length
+              ? `\n${result.errors.length} lỗi, ví dụ: ${result.errors.slice(0, 3).join('; ')}`
+              : ''}
           </Callout>
         ) : (
           <>
             <Callout tone="info" icon={Info}>
-              Mã trạng thái: CM = có mặt, P/CP = nghỉ có phép, KP = vắng, MS = đi muộn/về sớm. Mỗi cột ngày là một tuần theo
-              thứ tự.
+              Mã trạng thái: CM = có mặt, P/CP = nghỉ có phép, KP = vắng, MS = đi muộn/về sớm. Mỗi cột ngày là một tuần
+              theo thứ tự.
             </Callout>
-            <FilePickerField files={file} onChange={setFile} rule={FILE_RULES.attendanceExcel} kind="excel" label="Chọn file Excel" />
+            <FilePickerField
+              files={file}
+              onChange={setFile}
+              rule={FILE_RULES.attendanceExcel}
+              kind="excel"
+              label="Chọn file Excel"
+            />
           </>
         )}
       </Sheet>
