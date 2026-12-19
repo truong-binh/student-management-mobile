@@ -22,10 +22,9 @@ const CONFIG: Record<AppEnvironment, { apiBaseUrl: string }> = {
     }),
   },
   production: {
-    // Điền domain HTTPS của backend sau khi triển khai (xem docs/DEPLOY_BACKEND.md),
-    // VD: 'https://<ten-backend>.onrender.com'. Để trống thì app yêu cầu nhập ở
-    // màn hình "Cấu hình máy chủ" trước khi đăng nhập.
-    apiBaseUrl: '',
+    // Backend đã triển khai trên Render (xem docs/DEPLOY_BACKEND.md). Vẫn đổi được
+    // trong màn hình "Cấu hình máy chủ" (VD trỏ về IP LAN khi demo không có Internet).
+    apiBaseUrl: 'https://student-management-back-end-gfrv.onrender.com',
   },
 };
 
@@ -33,8 +32,11 @@ export const APP_ENV: AppEnvironment = __DEV__ ? 'development' : 'production';
 
 export const DEFAULT_API_BASE_URL = CONFIG[APP_ENV].apiBaseUrl;
 
-/** Thời gian chờ tối đa cho một request (ms). AI chấm bài có thể mất 10–30 giây. */
-export const REQUEST_TIMEOUT_MS = 30000;
+/**
+ * Thời gian chờ tối đa cho một request (ms). Bản Free của Render tạm dừng sau 15 phút
+ * không dùng, lần gọi đầu tiên mất khoảng 30–60 giây để khởi động lại.
+ */
+export const REQUEST_TIMEOUT_MS = 60000;
 export const AI_GRADING_TIMEOUT_MS = 90000;
 
 /** Chu kỳ làm mới thông báo khi app đang mở (Web dùng 20 giây). */
