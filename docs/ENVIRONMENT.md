@@ -7,9 +7,9 @@ App **không đọc biến môi trường bí mật** và không cần file `.en
 | Môi trường | Khi nào | Địa chỉ mặc định | Nơi khai báo |
 |---|---|---|---|
 | `development` | `__DEV__ = true` (bản debug, chạy cùng Metro) | Android Emulator: `http://10.0.2.2:5000` · iOS Simulator: `http://localhost:5000` | `src/config/env.ts` |
-| `production` | bản release (APK/AAB/IPA) | *(trống)* — điền domain HTTPS khi đã triển khai backend | `src/config/env.ts` → `CONFIG.production.apiBaseUrl` |
+| `production` | bản release (APK/AAB/IPA) | `https://student-management-back-end-gfrv.onrender.com` (backend đã triển khai trên Render) | `src/config/env.ts` → `CONFIG.production.apiBaseUrl` |
 
-**Đổi địa chỉ lúc chạy (không cần build lại):** ở màn Đăng nhập chạm dòng **"Máy chủ: …"** (hoặc **"Chưa cấu hình máy chủ — chạm để thiết lập"**) để mở màn **Cấu hình máy chủ** → nhập địa chỉ → **Kiểm tra kết nối** → **Lưu**. Giá trị lưu trong AsyncStorage (`src/config/serverConfig.ts`) và được ưu tiên hơn giá trị mặc định. Nút **Khôi phục mặc định** xóa giá trị này.
+**Đổi địa chỉ lúc chạy (không cần build lại):** **nhấn giữ logo PTIT** (khoảng 1 giây) ở màn Đăng nhập để mở màn **Cấu hình máy chủ** (lối vào ẩn, không hiện trên giao diện) → nhập địa chỉ → **Kiểm tra kết nối** → **Lưu**. Giá trị lưu trong AsyncStorage (`src/config/serverConfig.ts`) và được ưu tiên hơn giá trị mặc định. Nút **Khôi phục mặc định** xóa giá trị này.
 
 | Trường hợp | Địa chỉ nhập |
 |---|---|
@@ -20,7 +20,7 @@ App **không đọc biến môi trường bí mật** và không cần file `.en
 
 > Bản release mặc định **chỉ cho HTTPS**. Muốn dùng địa chỉ `http://` (demo trong mạng LAN) phải build với `-PallowCleartext=true` — xem [BUILD_ANDROID.md](BUILD_ANDROID.md). Bản debug luôn cho HTTP.
 
-Các hằng số khác trong `src/config/env.ts`: `REQUEST_TIMEOUT_MS = 30000`, `AI_GRADING_TIMEOUT_MS = 90000` (AI chấm bài), `NOTIFICATION_POLL_MS = 30000`.
+Các hằng số khác trong `src/config/env.ts`: `REQUEST_TIMEOUT_MS = 60000` (Render bản Free cần 30–60 giây để khởi động lại sau 15 phút không dùng), `AI_GRADING_TIMEOUT_MS = 90000` (AI chấm bài), `NOTIFICATION_POLL_MS = 30000`.
 
 ## 2. Backend — file `.env` (không đưa vào app, không commit)
 

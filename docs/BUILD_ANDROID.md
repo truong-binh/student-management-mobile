@@ -48,7 +48,7 @@ cd android
 
 Kết quả: `android/app/build/outputs/apk/release/app-release.apk` (Windows dùng `gradlew.bat`).
 
-Bản release đóng gói sẵn JavaScript (không cần Metro). Địa chỉ backend mặc định của bản release để trống → lần đầu mở app phải nhập ở **Cấu hình máy chủ** (xem [ENVIRONMENT.md](ENVIRONMENT.md)), hoặc điền sẵn `CONFIG.production.apiBaseUrl` trong `src/config/env.ts` trước khi build.
+Bản release đóng gói sẵn JavaScript (không cần Metro). Địa chỉ backend mặc định của bản release là `https://student-management-back-end-gfrv.onrender.com` (`CONFIG.production.apiBaseUrl` trong `src/config/env.ts`) → cài xong đăng nhập được ngay. Vẫn đổi được ở màn **Cấu hình máy chủ** (xem [ENVIRONMENT.md](ENVIRONMENT.md)).
 
 ## 4. Ký bản phát hành thật (Google Play)
 

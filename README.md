@@ -35,7 +35,7 @@ npm start                             # Metro
 npm run android                       # build + cài lên emulator/thiết bị
 ```
 
-Emulator Android truy cập backend trên máy qua `http://10.0.2.2:5000` (mặc định bản debug). Điện thoại thật: chạm dòng **"Máy chủ: …"** ở màn đăng nhập và nhập `http://<IP-LAN-của-máy>:5000`.
+Emulator Android truy cập backend trên máy qua `http://10.0.2.2:5000` (mặc định bản debug). Bản release trỏ sẵn backend trên Render. Muốn đổi (VD điện thoại thật dùng backend trên máy): **nhấn giữ logo PTIT** (khoảng 1 giây) ở màn Đăng nhập để mở **Cấu hình máy chủ** rồi nhập `http://<IP-LAN-của-máy>:5000`.
 
 ## Lệnh kiểm tra
 

@@ -8,11 +8,10 @@
 | 2 | Không có push notification khi app tắt | Backend và Website chưa có (không có Firebase/APNs). App hỏi số thông báo chưa đọc mỗi 30 giây khi đang mở (badge trên tab Thông báo); danh sách thông báo kéo xuống để làm mới |
 | 3 | Xác thực email đăng ký mở trên Website | Link trong email do backend sinh theo `APP_URL_CLIENT` (Web), chưa có App Links/Universal Links. Đặt lại mật khẩu: app có màn dán mã/đường dẫn từ email |
 | 4 | Bản release ký bằng debug keystore | Đủ để cài demo; phát hành Google Play cần keystore riêng — [BUILD_ANDROID.md](BUILD_ANDROID.md) mục 4 |
-| 5 | Chưa có backend HTTPS công khai | APK demo bật HTTP cho mạng LAN (`-PallowCleartext=true`). Khi có domain: điền `CONFIG.production.apiBaseUrl` và build lại không cần cờ này — [DEPLOY_BACKEND.md](DEPLOY_BACKEND.md) |
+| 5 | Backend dùng Render bản Free | App trỏ sẵn `https://student-management-back-end-gfrv.onrender.com`. Server tạm dừng sau 15 phút không dùng → lần gọi đầu chậm 30–60 giây (app chờ tối đa 60 giây). AI chấm bài chỉ chạy nếu Render deploy code có bản sửa model Groq (nhánh `fix/groq-model`) — [DEPLOY_BACKEND.md](DEPLOY_BACKEND.md) |
 | 6 | Không dùng offline | Dữ liệu cache trong bộ nhớ khi app mở; mất mạng thì hiện lỗi + nút Thử lại (không ghi tạm để đồng bộ sau) |
 | 7 | Một số chức năng mới qua tsc/lint, chưa thao tác E2E trên thiết bị | Danh sách ở [TEST_REPORT.md](TEST_REPORT.md) mục 7 |
 | 8 | Không chuyển khu vực Admin, quản lý user, các khối giao diện dữ liệu cứng của Web (lịch tháng giả, "Hoạt động gần đây", thành tích GV…) | Web không có nghiệp vụ/API thật cho các phần này; nhóm route admin có lỗ hổng (mục 3) |
-| 9 | Tên hiển thị trên màn hình chính là `StudentManagement` | Đổi ở `android/app/src/main/res/values/strings.xml` (`app_name`) và `ios/StudentManagement/Info.plist` (`CFBundleDisplayName`) nếu nhóm muốn tên khác |
 
 ## 2. Lỗi Website phát hiện khi audit (chưa sửa ở Web — ngoài phạm vi; Mobile đã làm đúng theo API)
 

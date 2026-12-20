@@ -22,6 +22,8 @@ Groq đã gỡ model `llama-3.3-70b-versatile` mà backend đang dùng → `POST
 
 ## 2. Triển khai lâu dài (HTTPS)
 
+> **Đã triển khai:** `https://student-management-back-end-gfrv.onrender.com` (Render, bản Free) — app bản release trỏ sẵn vào địa chỉ này. Bản Free tạm dừng sau 15 phút không có request; lần gọi đầu mất khoảng 30–60 giây. Trước buổi demo nên mở địa chỉ trên trong trình duyệt 1–2 phút để "đánh thức" server.
+
 ### Phương án A — Render / Railway / VPS (khuyến nghị cho Mobile)
 
 Backend là server Node chạy liên tục nên phù hợp nhất với dịch vụ chạy tiến trình lâu dài:

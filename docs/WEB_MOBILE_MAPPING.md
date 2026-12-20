@@ -61,7 +61,22 @@ Nguồn: audit Website + Backend ([AUDIT.md](AUDIT.md) mục 5), cập nhật th
 | 52 | GV – Lịch hạn nộp tất cả lớp | `Teacher/Schedule` | như Dashboard | `ScheduleScreen` | HĐ | Chưa chạy E2E |
 | 53 | GV – Thống kê giảng dạy (hồ sơ) | `Teacher/Profile` | fan-out như Dashboard | `AccountScreen` | HĐ (thông tin cá nhân Web dùng dữ liệu giả → Mobile lấy `GET /users/:id`) | ✅ E2E |
 | 54 | Đề cương học phần (xem / tải lên / thay / xóa) | (không có giao diện) | `GET/POST/PATCH/DELETE /courses/:id/syllabus` | tab Tổng quan › Đề cương | BE | Chưa chạy E2E |
-| — | Lịch tháng ở Dashboard, "Sắp diễn ra", "Hoạt động gần đây", liên kết nhanh (Phòng học online, Diễn đàn…), thành tích GV, niên khóa, nút Cài đặt | nhiều trang | không có | **Không chuyển** (không có nghiệp vụ/dữ liệu) | UI | — |
+| 55 | Review mã nguồn kiểu GitHub: từng dòng code, nhận xét "Reviewer AI" chèn dưới dòng lỗi (LỖI / CẢNH BÁO / GỢI Ý), "Gợi ý chỉnh sửa", "Tổng kết đánh giá" | `components/AICodeReview` | `fileUrl` (Cloudinary) + `aiFeedbackData.errors[].line` | `AssignmentResultScreen`, `SubmissionReviewScreen` › Nhận xét của AI | HĐ | ✅ E2E |
+| 56 | GV – Xem "Nội dung mã nguồn" bài nộp khi chưa chấm | `Teacher/GradeEdit` | `fileUrl` | `SubmissionReviewScreen` (chỉ với file mã nguồn, bỏ qua PDF/Word) | HĐ | Chưa chạy E2E |
+| 57 | GV – Chấm lại bằng AI bài đã có điểm | `AssignmentDetail` (nút "AI Chấm") | `POST /submissions/:id/grade/ai` | `SubmissionReviewScreen` › Chấm lại AI (có xác nhận) | HĐ | Chưa chạy E2E |
+| 58 | GV – Xếp loại theo điểm đang nhập, xác nhận "Điểm cũ → Điểm mới" | `Teacher/GradeEdit` | — | `SubmissionReviewScreen` › Điều chỉnh điểm | HĐ | ✅ E2E (không lưu) |
+| 59 | GV – Trích nội dung phúc khảo trên từng bài nộp | `AssignmentDetail` | `/assignments/:id/submissions` | `AssignmentManageScreen` | HĐ | ✅ E2E |
+| 60 | GV – "Thống kê bài tập" (biểu đồ) + lọc Tất cả / Đang mở / Quá hạn | `Teacher/.../AssignmentsTab` | `/courses/:id/assignments` | `LecturerCourseScreen` › tab Bài tập | HĐ | ✅ E2E |
+| 61 | GV – Tổng quan: "Các lớp học phần" gần đây, thanh tiến độ nộp bài, "Xem tất cả" hạn nộp | `Teacher/Dashboard` | như Dashboard | `LecturerHomeScreen` | HĐ | ✅ E2E |
+| 62 | GV – Lịch: "% đã nộp" và trạng thái "Hoàn tất" | `Teacher/Schedule` | như Dashboard | `ScheduleScreen` | HĐ | ✅ E2E |
+| 63 | GV – Phúc khảo: lọc theo bài tập | `Teacher/Feedback` | `/assignments/:id/feedbacks` | `LecturerAppealsScreen` | HĐ | Chưa chạy E2E |
+| 64 | GV – Điểm danh: tìm sinh viên, hiện lớp hành chính | `Teacher/.../AttendanceTab` | `GET /api/attendance/:id?week=` | `LecturerCourseScreen` › tab Điểm danh | HĐ | Chưa chạy E2E |
+| 65 | SV – "Thông tin bài tập" (mô tả, tệp đề) ở trang kết quả | `User/AssignmentResult` | `GET /assignments/:id` | `AssignmentResultScreen` | HĐ | ✅ E2E |
+| 66 | SV – "Trạng thái bài tập" (biểu đồ Đang mở / Đã nộp / Quá hạn) của lớp | `User/ClassDetail/OverviewTab` | `/courses/:id/assignments`, `/my/submissions` | `StudentCourseScreen` › tab Tổng quan | HĐ | ✅ E2E |
+| 67 | SV – Sắp xếp Mới nhất / Gần hạn nhất, trích nhận xét AI trong danh sách bài tập | `User/ClassDetail/AssignmentsTab` | như trên | `StudentCourseScreen` › tab Bài tập | HĐ | ✅ E2E |
+| 68 | SV – Lịch: "Ghi chú" (mô tả bài tập) | `User/Schedule` | như Dashboard | `ScheduleScreen` | HĐ | Chưa chạy E2E |
+| 69 | SV – Trang phúc khảo: tóm tắt nhận xét AI (tối đa 5 lỗi), liên kết bảng điểm học phần | `User/GradeFeedback` | `aiFeedbackData` | `GradeAppealScreen` | HĐ | ✅ E2E |
+| — | Lịch tháng ở Dashboard, "Sắp diễn ra", "Hoạt động gần đây", liên kết nhanh (Phòng học online, Diễn đàn…), thành tích GV, "Thông báo học vụ", niên khóa, "Nhận xét GV" (`submission.feedback` không có trong backend), nút Cài đặt | nhiều trang | không có | **Không chuyển** (không có nghiệp vụ/dữ liệu) | UI | — |
 | — | Khu vực Admin (role/permission) | `layouts/Admin/*` | không có | **Không chuyển** | UI | — |
 | — | Quản lý user (`/users/admin`, đổi role/trạng thái) | (không có giao diện) | `GET /users/admin`, `PATCH /users/admin/:id/*` | **Không chuyển** (Web không có, có lỗ hổng phân quyền — mục 8.4) | BE | — |
 

@@ -39,7 +39,7 @@ Bản debug trên Simulator dùng `http://localhost:5000` (chạy backend trên 
 2. Target **StudentManagement** → *Signing & Capabilities* → chọn Team (Apple ID cá nhân cũng được để cài thử 7 ngày).
 3. Đổi *Bundle Identifier* nếu `com.ptit.studentmanagement` đã bị dùng.
 4. Chọn thiết bị → **Run**. Lần đầu: trên iPhone vào *Cài đặt → Cài đặt chung → Quản lý VPN & thiết bị* để tin cậy nhà phát triển.
-5. Trong app: chạm dòng **"Máy chủ: …"** ở màn Đăng nhập → nhập `http://<IP-LAN-của-máy>:5000` (iPhone và máy chạy backend cùng Wi-Fi). iOS sẽ hỏi quyền **Mạng cục bộ** — chọn Cho phép.
+5. Trong app: **nhấn giữ logo PTIT** (khoảng 1 giây) ở màn Đăng nhập → nhập `http://<IP-LAN-của-máy>:5000` (iPhone và máy chạy backend cùng Wi-Fi). iOS sẽ hỏi quyền **Mạng cục bộ** — chọn Cho phép.
 
 ## 5. Bản phát hành (TestFlight / App Store)
 
