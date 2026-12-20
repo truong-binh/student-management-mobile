@@ -1,6 +1,9 @@
 import React from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Download, FileText, Paperclip, Trash2, X } from 'lucide-react-native';
+import type { AppStackParamList } from '../navigation/types';
 import { openExternalUrl, pickFiles, PickKind } from '../services/files';
 import { colors, radius, spacing, toneColors } from '../theme';
 import type { PickedFile, SubmissionFile } from '../types/models';
@@ -9,7 +12,7 @@ import { toast } from '../utils/toast';
 import { AppText } from './ui/AppText';
 import { Button } from './ui/Button';
 
-/** Ô file: icon theo đuôi, tên, dung lượng; bấm để mở. */
+/** Ô file: icon theo đuôi, tên, dung lượng; bấm để xem trước trong app, nút tải để tải về. */
 export function FileTile({
   name,
   url,
@@ -26,7 +29,15 @@ export function FileTile({
   const displayName = decodeFileName(name) || fileNameFromUrl(url) || 'Tệp đính kèm';
   const { tone, label } = fileTone(displayName.includes('.') ? displayName : fileNameFromUrl(url));
   const palette = toneColors[tone];
+  const navigation = useNavigation<NativeStackNavigationProp<AppStackParamList>>();
+  const previewName = displayName.includes('.') ? displayName : fileNameFromUrl(url) || displayName;
+  // Như Web: xem trước trong modal, tải về là nút riêng
   const open = () => {
+    if (url) {
+      navigation.navigate('FilePreview', { url, name: previewName });
+    }
+  };
+  const download = () => {
     if (url) {
       openExternalUrl(url).catch(error => toast.error(error, 'Không mở được file'));
     }
@@ -37,7 +48,7 @@ export function FileTile({
       onLongPress={onOptions}
       accessibilityRole={url ? 'button' : undefined}
       accessibilityLabel={`Tệp ${displayName}`}
-      accessibilityHint={url ? 'Mở hoặc tải về' : undefined}
+      accessibilityHint={url ? 'Xem trước trong ứng dụng' : undefined}
       style={({ pressed }) => [styles.tile, pressed && styles.pressed]}>
       <View style={[styles.ext, { backgroundColor: palette.bg }]}>
         <AppText variant="small" color={palette.fg} style={styles.extText}>
@@ -54,7 +65,11 @@ export function FileTile({
           </AppText>
         ) : null}
       </View>
-      {url && !onRemove ? <Download size={18} color={colors.primary} /> : null}
+      {url && !onRemove ? (
+        <Pressable onPress={download} hitSlop={12} accessibilityRole="button" accessibilityLabel={`Tải ${displayName}`}>
+          <Download size={18} color={colors.primary} />
+        </Pressable>
+      ) : null}
       {onOptions ? (
         <Pressable onPress={onOptions} hitSlop={10} accessibilityRole="button" accessibilityLabel={`Tùy chọn ${displayName}`}>
           <Trash2 size={18} color={colors.danger} />

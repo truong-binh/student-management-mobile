@@ -41,6 +41,7 @@ import { CourseFormScreen } from '../screens/lecturer/CourseFormScreen';
 import { AssignmentFormScreen } from '../screens/lecturer/AssignmentFormScreen';
 import { AssignmentManageScreen } from '../screens/lecturer/AssignmentManageScreen';
 import { SubmissionReviewScreen } from '../screens/lecturer/SubmissionReviewScreen';
+import { FilePreviewDownloadButton, FilePreviewScreen } from '../screens/shared/FilePreviewScreen';
 import { LecturerAppealsScreen } from '../screens/lecturer/LecturerAppealsScreen';
 import { GradeConfigScreen } from '../screens/lecturer/GradeConfigScreen';
 import { StudentGradeScreen } from '../screens/lecturer/StudentGradeScreen';
@@ -133,6 +134,11 @@ function EditCourseButton({ courseId }: { courseId: string }) {
   );
 }
 
+const filePreviewOptions = ({ route }: { route: RouteProp<AppStackParamList, 'FilePreview'> }) => ({
+  title: route.params.name,
+  headerRight: () => <FilePreviewDownloadButton url={route.params.url} />,
+});
+
 const lecturerCourseOptions = ({ route }: { route: RouteProp<AppStackParamList, 'LecturerCourse'> }) => ({
   title: 'Lớp học phần',
   headerRight: () => <EditCourseButton courseId={route.params.courseId} />,
@@ -146,6 +152,7 @@ function AppNavigator() {
       <AppStack.Screen name="Announcements" component={AnnouncementsScreen} options={{ title: 'Thông báo lớp' }} />
       <AppStack.Screen name="ChangePassword" component={ChangePasswordScreen} options={{ title: 'Đổi mật khẩu' }} />
       <AppStack.Screen name="ServerSettings" component={ServerSettingsScreen} options={{ title: 'Cấu hình máy chủ' }} />
+      <AppStack.Screen name="FilePreview" component={FilePreviewScreen} options={filePreviewOptions} />
       {lecturer ? (
         <AppStack.Group>
           <AppStack.Screen name="LecturerCourse" component={LecturerCourseScreen} options={lecturerCourseOptions} />

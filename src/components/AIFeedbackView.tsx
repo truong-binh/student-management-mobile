@@ -27,7 +27,9 @@ export function AIFeedbackView({
   fileName?: string;
 }) {
   const codeFile = pickCodeFile(files, fileUrl, fileName);
-  if (!data) {
+  // Bài chưa chấm: backend vẫn có thể trả aiFeedbackData rỗng ({}) → coi như chưa có nhận xét
+  const hasData = !!data && !!(data.summary || data.strengths?.length || data.errors?.length || data.feedback);
+  if (!data || !hasData) {
     // Chưa có nhận xét có cấu trúc: vẫn cho xem mã nguồn bài nộp (như khung "Nội dung mã nguồn" của bản Web)
     return (
       <View style={styles.root}>
@@ -36,7 +38,7 @@ export function AIFeedbackView({
             <AppText selectable>{text}</AppText>
           </Card>
         ) : (
-          <EmptyState compact icon={Bot} title="Chưa có nhận xét" description="Nhận xét sẽ có sau khi bài được chấm." />
+          <EmptyState compact icon={Bot} title="Chưa có nhận xét" />
         )}
         {codeFile ? (
           <AICodeReview title="Nội dung mã nguồn" fileUrl={codeFile.url} fileName={codeFile.name} errors={[]} fallback={null} />

@@ -72,6 +72,11 @@ export function groupReviewByLine(items: AIErrorItem[], lineCount: number) {
   return { byLine, general };
 }
 
+/** Tệp đọc được dạng văn bản / mã nguồn (theo đuôi file). */
+export function isCodeFile(name: string): boolean {
+  return CODE_EXTENSIONS.has(getExtension(name));
+}
+
 /** File mã nguồn đầu tiên trong bài nộp (bỏ qua PDF/Word/ảnh…). */
 export function pickCodeFile(
   files?: SubmissionFile[],
@@ -81,7 +86,7 @@ export function pickCodeFile(
   const list: SubmissionFile[] = files && files.length ? files : fileUrl ? [{ fileUrl, fileName }] : [];
   for (const file of list) {
     const name = file.fileName || fileNameFromUrl(file.fileUrl);
-    if (file.fileUrl && CODE_EXTENSIONS.has(getExtension(name))) {
+    if (file.fileUrl && isCodeFile(name)) {
       return { url: file.fileUrl, name };
     }
   }

@@ -1,7 +1,7 @@
 import React from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { useQuery } from '@tanstack/react-query';
-import { Bot, CircleAlert, CircleX, Info, Lightbulb, MessageSquareText } from 'lucide-react-native';
+import { Bot, CircleAlert, CircleX, FileCode, Info, Lightbulb, MessageSquareText } from 'lucide-react-native';
 import { colors, radius, spacing } from '../theme';
 import type { AIErrorItem } from '../types/models';
 import { groupReviewByLine, reviewLine, reviewSeverity, ReviewSeverity } from '../utils/codeReview';
@@ -111,7 +111,12 @@ export function AICodeReview({
     <View style={styles.card}>
       <View style={styles.header}>
         <View style={styles.headerIcon}>
-          <Bot size={20} color={colors.textInverse} />
+          {/* Chỉ xem nội dung tệp (không có nhận xét AI) → icon tệp thay cho robot */}
+          {errors.length || summary ? (
+            <Bot size={20} color={colors.textInverse} />
+          ) : (
+            <FileCode size={20} color={colors.textInverse} />
+          )}
         </View>
         <View style={styles.flex}>
           <AppText variant="h3">{title}</AppText>
@@ -120,8 +125,12 @@ export function AICodeReview({
           </AppText>
           <View style={styles.badges}>
             <Badge label={`${allLines.length} dòng code`} tone="info" />
-            <Badge label={`${errorCount} lỗi`} tone="danger" />
-            <Badge label={`${warningCount} cảnh báo`} tone="warning" />
+            {errors.length ? (
+              <>
+                <Badge label={`${errorCount} lỗi`} tone="danger" />
+                <Badge label={`${warningCount} cảnh báo`} tone="warning" />
+              </>
+            ) : null}
           </View>
         </View>
       </View>

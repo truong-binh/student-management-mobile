@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
-import { Alert, StyleSheet, View } from 'react-native';
+import { Alert, Pressable, StyleSheet, View } from 'react-native';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Clock, MessageSquareReply, SquarePen, Trash2, Trophy, UserX, Users } from 'lucide-react-native';
+import { Clock, Download, MessageSquareReply, SquarePen, Trash2, Trophy, UserX, Users } from 'lucide-react-native';
 import { assignmentsApi, submissionsApi } from '../../api/assignments';
 import { FileTile } from '../../components/FileViews';
 import { AppText } from '../../components/ui/AppText';
@@ -15,7 +15,9 @@ import { Divider, Screen } from '../../components/ui/Layout';
 import { EmptyState, ErrorState, ListSkeleton, LoadingView } from '../../components/ui/States';
 import { APPEAL_LECTURER_LABELS } from '../../constants';
 import { qk, useAssignment, useCourse, useStudentCounts } from '../../hooks/queries';
+import { openExternalUrl } from '../../services/files';
 import type { AppScreenProps } from '../../navigation/types';
+import type { Submission } from '../../types/models';
 import { colors, spacing } from '../../theme';
 import { dayjs, formatDateTime, relativeDeadline } from '../../utils/date';
 import { studentOf } from '../../utils/entity';
@@ -221,6 +223,16 @@ export function AssignmentManageScreen({ route, navigation }: AppScreenProps<'As
                     ) : (
                       <Badge label="Chưa chấm" tone="warning" />
                     )}
+                    {submissionFiles(s).length ? (
+                      <Pressable
+                        hitSlop={10}
+                        style={styles.download}
+                        accessibilityRole="button"
+                        accessibilityLabel={`Tải bài của ${st?.fullName ?? 'sinh viên'}`}
+                        onPress={() => downloadSubmission(s, () => navigation.navigate('SubmissionReview', { submissionId: s._id }))}>
+                        <Download size={18} color={colors.primary} />
+                      </Pressable>
+                    ) : null}
                   </View>
                 </Card>
               </View>
@@ -230,6 +242,29 @@ export function AssignmentManageScreen({ route, navigation }: AppScreenProps<'As
       )}
     </Screen>
   );
+}
+
+function submissionFiles(s: Submission) {
+  return s.files?.length ? s.files : s.fileUrl ? [{ fileUrl: s.fileUrl, fileName: s.fileName }] : [];
+}
+
+/** Tải trực tiếp bài nộp ngay trên danh sách (như nút tải ở từng dòng trên Web). */
+function downloadSubmission(s: Submission, showAll: () => void) {
+  const files = submissionFiles(s);
+  const open = (url: string) => openExternalUrl(url).catch(error => toast.error(error, 'Không tải được bài nộp'));
+  if (files.length === 1) {
+    open(files[0].fileUrl);
+    return;
+  }
+  // Android chỉ hiện tối đa 3 nút trong hộp thoại → nhiều tệp thì mở trang bài nộp để chọn
+  const buttons =
+    files.length === 2
+      ? files.map((f, i) => ({ text: f.fileName || `Tệp ${i + 1}`, onPress: () => open(f.fileUrl) }))
+      : [
+          { text: files[0].fileName || 'Tệp 1', onPress: () => open(files[0].fileUrl) },
+          { text: `Xem cả ${files.length} tệp`, onPress: showAll },
+        ];
+  Alert.alert('Chọn tệp để tải', undefined, [...buttons, { text: 'Hủy', style: 'cancel' as const }]);
 }
 
 const styles = StyleSheet.create({
@@ -243,4 +278,5 @@ const styles = StyleSheet.create({
   padded: { padding: spacing.lg },
   badgesRow: { flexDirection: 'row', gap: spacing.xs, marginTop: 4, flexWrap: 'wrap' },
   appealSnippet: { marginTop: 4, fontStyle: 'italic' },
+  download: { padding: 4 },
 });

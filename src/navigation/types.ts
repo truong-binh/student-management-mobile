@@ -26,6 +26,7 @@ export type AppStackParamList = {
   Announcements: { courseId: string };
   ChangePassword: undefined;
   ServerSettings: undefined;
+  FilePreview: { url: string; name: string };
   // Sinh viên
   StudentCourse: { courseId: string; tab?: StudentCourseTab };
   AssignmentSubmit: { courseId: string; assignmentId: string };
