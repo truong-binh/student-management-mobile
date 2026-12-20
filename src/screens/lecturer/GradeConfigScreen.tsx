@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { Info, Save, TriangleAlert } from 'lucide-react-native';
+import { Save, TriangleAlert } from 'lucide-react-native';
 import { coursesApi } from '../../api/courses';
 import {
   EditableComponent,
@@ -71,9 +71,6 @@ export function GradeConfigScreen({ route, navigation }: AppScreenProps<'GradeCo
       <AppText variant="caption" secondary>
         {course.data.courseCode} · {course.data.courseName}
       </AppText>
-      <Callout tone="info" icon={Info}>
-        Tổng hệ số phải bằng 100% và bắt buộc có Điểm danh, Cuối kỳ. Không thể sửa khi lớp đã có sinh viên được nhập điểm.
-      </Callout>
       {error ? (
         <Callout tone="danger" icon={TriangleAlert}>
           {error}

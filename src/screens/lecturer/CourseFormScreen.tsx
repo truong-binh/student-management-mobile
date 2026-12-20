@@ -131,7 +131,6 @@ export function CourseFormScreen({ route, navigation }: AppScreenProps<'CourseFo
           placeholder="VD: INT1340N01"
           autoCapitalize="characters"
           autoCorrect={false}
-          hint="Chỉ gồm chữ cái và số, không trùng với lớp khác"
         />
         <FormTextField control={control} name="courseName" label="Tên học phần" required placeholder="VD: Lập trình Web" maxLength={100} />
         <FormTextField control={control} name="credits" label="Số tín chỉ" required numeric keyboardType="number-pad" placeholder="1 – 10" />

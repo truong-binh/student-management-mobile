@@ -120,9 +120,7 @@ export function LecturerHomeScreen() {
 
         {overview.totals.pendingAppeals > 0 ? (
           <Card onPress={() => navigation.navigate('LecturerAppeals')} accessibilityLabel="Phúc khảo chờ trả lời">
-            <Callout tone="warning" icon={MessageSquareReply} title={`${overview.totals.pendingAppeals} yêu cầu phúc khảo chờ trả lời`}>
-              Chạm để xem và trả lời sinh viên.
-            </Callout>
+            <Callout tone="warning" icon={MessageSquareReply} title={`${overview.totals.pendingAppeals} yêu cầu phúc khảo chờ trả lời`} />
           </Card>
         ) : null}
 
@@ -142,7 +140,7 @@ export function LecturerHomeScreen() {
               />
             </View>
           ) : (
-            <EmptyState compact title="Chưa có bài nộp" description="Thống kê sẽ hiển thị khi sinh viên nộp bài." />
+            <EmptyState compact title="Chưa có bài nộp" />
           )}
         </Card>
 
@@ -236,7 +234,6 @@ export function LecturerHomeScreen() {
           <EmptyState
             icon={BookOpen}
             title="Bạn chưa có lớp học phần"
-            description="Tạo lớp để thêm sinh viên, giao bài và chấm điểm."
             actionLabel="Tạo lớp học phần"
             onAction={() => navigation.navigate('CourseForm')}
           />

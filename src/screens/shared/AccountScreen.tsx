@@ -42,7 +42,7 @@ function StudentAcademic() {
   }
   return (
     <>
-      <SectionHeader title="Kết quả học tập" subtitle="GPA hệ 4 quy đổi từ điểm các bài tập đã chấm" />
+      <SectionHeader title="Kết quả học tập" subtitle="Tính từ điểm bài tập đã chấm" />
       <View style={styles.tiles}>
         <StatTile
           label="GPA tích lũy"
@@ -91,7 +91,6 @@ function StudentAcademic() {
         <ListRow
           icon={ClipboardList}
           title="Bảng điểm bài tập"
-          subtitle="Tất cả bài đã chấm, lọc theo lớp"
           onPress={() => navigation.navigate('GradeOverview')}
         />
         <Divider />
@@ -99,7 +98,6 @@ function StudentAcademic() {
           icon={MessageSquareReply}
           tone="warning"
           title="Phúc khảo của tôi"
-          subtitle="Theo dõi yêu cầu phúc khảo và phản hồi của giảng viên"
           onPress={() => navigation.navigate('MyAppeals')}
         />
       </Card>
@@ -150,7 +148,6 @@ function LecturerTeaching() {
           icon={MessageSquareReply}
           tone="warning"
           title="Phúc khảo của sinh viên"
-          subtitle="Xem và trả lời yêu cầu phúc khảo"
           onPress={() => navigation.navigate('LecturerAppeals')}
         />
       </Card>
@@ -234,7 +231,6 @@ export function AccountScreen() {
             icon={Server}
             tone="neutral"
             title="Cấu hình máy chủ"
-            subtitle="Địa chỉ API backend"
             onPress={() => navigation.navigate('ServerSettings')}
           />
           <Divider />

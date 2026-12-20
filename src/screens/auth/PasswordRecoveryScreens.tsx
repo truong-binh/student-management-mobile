@@ -48,9 +48,8 @@ export function ForgotPasswordScreen({ navigation }: AuthScreenProps<'ForgotPass
         <View style={styles.done}>
           <CircleCheck size={44} color={colors.success} />
           <AppText align="center" secondary>
-            Nếu <AppText variant="bodyStrong">{sentTo}</AppText> tồn tại trong hệ thống, liên kết đặt lại mật khẩu đã
-            được gửi. Bạn có thể bấm liên kết trong email, hoặc sao chép liên kết đó và dán vào màn hình đặt lại mật
-            khẩu trong ứng dụng.
+            Đã gửi liên kết đặt lại mật khẩu tới <AppText variant="bodyStrong">{sentTo}</AppText> (nếu email có trong hệ
+            thống).
           </AppText>
           <Button title="Tôi đã có liên kết / mã" icon={KeyRound} onPress={() => navigation.navigate('ResetPassword')} fullWidth />
           <Button title="Về đăng nhập" variant="ghost" onPress={() => navigation.navigate('Login')} />

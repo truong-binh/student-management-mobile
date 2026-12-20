@@ -57,7 +57,7 @@ export function StudentAttendanceTab({ courseId }: { courseId: string }) {
         </Callout>
       ) : null}
       {records.length === 0 ? (
-        <EmptyState compact icon={CalendarCheck} title="Chưa có dữ liệu điểm danh" description="Giảng viên chưa nhập điểm danh cho lớp này." />
+        <EmptyState compact icon={CalendarCheck} title="Chưa có dữ liệu điểm danh" />
       ) : (
         <Card padded={false}>
           {records.map((r, index) => {

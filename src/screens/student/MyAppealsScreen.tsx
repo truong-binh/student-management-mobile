@@ -88,7 +88,6 @@ export function MyAppealsScreen({ navigation }: AppScreenProps<'MyAppeals'>) {
           <EmptyState
             icon={MessageSquareReply}
             title="Chưa có yêu cầu phúc khảo"
-            description="Bạn có thể gửi phúc khảo từ màn hình kết quả của bài đã chấm."
           />
         )
       }

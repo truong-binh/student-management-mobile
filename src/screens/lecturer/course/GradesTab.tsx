@@ -70,10 +70,6 @@ export function LecturerGradesTab({ courseId }: { courseId: string }) {
             </View>
           ))}
         </View>
-        <AppText variant="small" muted style={styles.note}>
-          Điểm danh tự tính từ dữ liệu điểm danh; Bài tập mặc định là trung bình các bài đã chấm nếu chưa nhập tay. Nhập
-          điểm Cuối kỳ sẽ khóa các đầu điểm khác.
-        </AppText>
       </Card>
 
       <SearchBar value={search} onChangeText={setSearch} placeholder="Tìm sinh viên để nhập điểm" />
@@ -135,7 +131,6 @@ const styles = StyleSheet.create({
   head: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   components: { gap: spacing.sm, marginTop: spacing.sm },
   component: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-  note: { marginTop: spacing.md },
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   pager: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: spacing.lg },
 });

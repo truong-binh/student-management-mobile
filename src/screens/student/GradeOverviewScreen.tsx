@@ -102,7 +102,6 @@ export function GradeOverviewScreen({ navigation }: AppScreenProps<'GradeOvervie
           <EmptyState
             icon={Star}
             title={rows.length ? 'Không có kết quả phù hợp' : 'Chưa có bài nào được chấm'}
-            description="Điểm sẽ xuất hiện khi giảng viên hoặc AI chấm bài nộp của bạn."
           />
         )
       }

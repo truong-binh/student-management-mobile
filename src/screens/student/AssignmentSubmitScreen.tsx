@@ -187,7 +187,7 @@ export function AssignmentSubmitScreen({ route, navigation }: AppScreenProps<'As
       {a.fileUrl ? (
         <View style={styles.section}>
           <SectionHeader title="Tệp đề bài" />
-          <FileTile name="" url={a.fileUrl} meta="Chạm để mở hoặc tải về" />
+          <FileTile name="" url={a.fileUrl} />
         </View>
       ) : null}
 
@@ -228,7 +228,7 @@ export function AssignmentSubmitScreen({ route, navigation }: AppScreenProps<'As
           ) : (
             <>
               <Callout tone="info" icon={Bot}>
-                Bài đang chờ chấm. Nếu AI chưa chấm được lúc nộp, bạn có thể yêu cầu AI chấm lại (mất khoảng 10–60 giây).
+                Bài đang chờ chấm.
               </Callout>
               <Button
                 title={regrade.isPending ? 'AI đang chấm…' : 'Yêu cầu AI chấm bài'}

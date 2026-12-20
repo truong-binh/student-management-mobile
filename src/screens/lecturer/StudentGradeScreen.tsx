@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { Info, Lock, PencilLine, TriangleAlert } from 'lucide-react-native';
+import { Lock, PencilLine, TriangleAlert } from 'lucide-react-native';
 import { gradesApi } from '../../api/academic';
 import { AppText } from '../../components/ui/AppText';
 import { Avatar } from '../../components/ui/Avatar';
@@ -178,11 +178,6 @@ export function StudentGradeScreen({ route, navigation }: AppScreenProps<'Studen
           );
         })}
       </Card>
-
-      <Callout tone="info" icon={Info}>
-        Bài tập: nếu chưa nhập tay sẽ lấy trung bình điểm các bài tập. Sau khi nhập điểm Cuối kỳ, các đầu điểm khác bị khóa
-        (theo quy định của backend).
-      </Callout>
 
       <Sheet
         visible={!!editing}

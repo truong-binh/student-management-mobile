@@ -111,7 +111,7 @@ export function AnnouncementsScreen({ route, navigation }: AppScreenProps<'Annou
       }
       ListEmptyComponent={
         query.isLoading || query.error ? null : (
-          <EmptyState icon={Megaphone} title="Chưa có thông báo" description="Thông báo của giảng viên sẽ hiển thị tại đây." />
+          <EmptyState icon={Megaphone} title="Chưa có thông báo" />
         )
       }
       renderItem={({ item }) => {

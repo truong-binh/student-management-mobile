@@ -152,7 +152,6 @@ export function NotificationsScreen() {
             <EmptyState
               icon={BellOff}
               title={filter === 'unread' ? 'Không có thông báo chưa đọc' : 'Chưa có thông báo'}
-              description="Thông báo về bài tập, điểm số, tài liệu và phản hồi sẽ xuất hiện tại đây."
             />
           }
           ListFooterComponent={

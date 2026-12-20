@@ -44,7 +44,6 @@ export function AssignmentResultScreen({ route, navigation }: AppScreenProps<'As
       <Screen>
         <EmptyState
           title="Bạn chưa nộp bài này"
-          description="Hãy nộp bài để nhận kết quả chấm."
           actionLabel="Đến trang nộp bài"
           onAction={() => navigation.replace('AssignmentSubmit', { courseId, assignmentId })}
         />
@@ -112,7 +111,7 @@ export function AssignmentResultScreen({ route, navigation }: AppScreenProps<'As
           ) : null}
           {a.fileUrl ? (
             <View style={styles.assignmentFile}>
-              <FileTile name="" url={a.fileUrl} meta="Tệp đề bài · chạm để mở hoặc tải về" />
+              <FileTile name="" url={a.fileUrl} meta="Tệp đề bài" />
             </View>
           ) : null}
         </Card>
@@ -124,7 +123,7 @@ export function AssignmentResultScreen({ route, navigation }: AppScreenProps<'As
       </View>
 
       <View style={styles.section}>
-        <SectionHeader title="Nhận xét chi tiết" subtitle="Do AI tạo, giảng viên có thể điều chỉnh điểm" />
+        <SectionHeader title="Nhận xét chi tiết" />
         {graded ? (
           <AIFeedbackView
           data={submission.aiFeedbackData}
@@ -134,7 +133,7 @@ export function AssignmentResultScreen({ route, navigation }: AppScreenProps<'As
           fileName={submission.fileName}
         />
         ) : (
-          <Callout tone="info">Bài của bạn chưa được chấm. Kết quả và nhận xét sẽ hiển thị tại đây.</Callout>
+          <Callout tone="info">Bài của bạn chưa được chấm.</Callout>
         )}
       </View>
     </Screen>

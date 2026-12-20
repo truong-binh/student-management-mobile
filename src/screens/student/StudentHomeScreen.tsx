@@ -183,7 +183,7 @@ export function StudentHomeScreen() {
         {overview.isLoading ? (
           <ListSkeleton rows={2} />
         ) : recentGrades.length === 0 ? (
-          <EmptyState compact icon={Star} title="Chưa có điểm" description="Điểm sẽ xuất hiện khi bài nộp được chấm." />
+          <EmptyState compact icon={Star} title="Chưa có điểm" />
         ) : (
           <Card padded={false}>
             {recentGrades.map((submission, index) => {

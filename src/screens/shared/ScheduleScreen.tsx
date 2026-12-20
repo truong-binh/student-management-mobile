@@ -169,12 +169,7 @@ function ScheduleView({ lecturer, data }: { lecturer: boolean; data: ScheduleDat
         refreshControl={
           <RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={[colors.primary]} tintColor={colors.primary} />
         }>
-        <View>
-          <AppText variant="h1">Lịch hạn nộp</AppText>
-          <AppText variant="caption" secondary>
-            {lecturer ? 'Hạn nộp bài tập của các lớp bạn giảng dạy' : 'Hạn nộp bài tập của tất cả lớp bạn tham gia'}
-          </AppText>
-        </View>
+        <AppText variant="h1">Lịch hạn nộp</AppText>
 
         <Card>
           <View style={styles.monthBar}>
@@ -254,7 +249,6 @@ function ScheduleView({ lecturer, data }: { lecturer: boolean; data: ScheduleDat
             compact
             icon={selected < todayKey ? CalendarX2 : CalendarCheck}
             title="Không có hạn nộp"
-            description="Chọn ngày có chấm màu trên lịch để xem các bài tập đến hạn."
           />
         ) : (
           dayEvents.map(event => {

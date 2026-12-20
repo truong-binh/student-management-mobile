@@ -143,7 +143,6 @@ export function LecturerAppealsScreen({ navigation }: AppScreenProps<'LecturerAp
           <EmptyState
             icon={MessageSquareReply}
             title={filter === 'PENDING' ? 'Không có phúc khảo chờ trả lời' : 'Chưa có phúc khảo'}
-            description="Yêu cầu phúc khảo của sinh viên sẽ hiển thị tại đây."
           />
         )
       }

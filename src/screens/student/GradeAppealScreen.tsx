@@ -5,7 +5,6 @@ import { Bot, MessageSquare, MessageSquareReply, Send, Undo2 } from 'lucide-reac
 import { submissionsApi } from '../../api/assignments';
 import { AppText } from '../../components/ui/AppText';
 import { Badge } from '../../components/ui/Badge';
-import { Callout } from '../../components/ui/Blocks';
 import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
 import { Screen } from '../../components/ui/Layout';
@@ -228,9 +227,6 @@ export function GradeAppealScreen({ route, navigation }: AppScreenProps<'GradeAp
       ) : (
         <Card>
           <AppText variant="h3">Nội dung thắc mắc</AppText>
-          <AppText variant="caption" secondary style={styles.hint}>
-            Trình bày rõ vấn đề, ví dụ: "Code em chạy đúng trên máy cá nhân nhưng AI báo lỗi ở hàm …".
-          </AppText>
           <TextField
             label="Chi tiết thắc mắc"
             required
@@ -248,7 +244,6 @@ export function GradeAppealScreen({ route, navigation }: AppScreenProps<'GradeAp
             placeholder="Nhập nội dung phúc khảo…"
             style={styles.textarea}
           />
-          <Callout tone="info">Bạn có thể thu hồi yêu cầu cho đến khi giảng viên trả lời.</Callout>
         </Card>
       )}
     </Screen>
@@ -264,7 +259,6 @@ const styles = StyleSheet.create({
   pending: { backgroundColor: colors.warningSoft },
   time: { marginTop: spacing.sm },
   mt: { marginTop: spacing.md },
-  hint: { marginTop: 4, marginBottom: spacing.md },
   textarea: { minHeight: 160, textAlignVertical: 'top' },
   italic: { fontStyle: 'italic' },
   flex: { flex: 1 },

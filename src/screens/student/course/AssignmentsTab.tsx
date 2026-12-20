@@ -94,7 +94,7 @@ export function StudentAssignmentsTab({ courseId }: { courseId: string }) {
         ]}
       />
       {filtered.length === 0 ? (
-        <EmptyState compact icon={ClipboardList} title="Không có bài tập" description="Bài tập do giảng viên giao sẽ hiển thị tại đây." />
+        <EmptyState compact icon={ClipboardList} title="Không có bài tập" />
       ) : (
         filtered.map(item => {
           const meta = STUDENT_STATE_META[item.state];

@@ -127,7 +127,7 @@ export function LecturerAttendanceTab({ courseId }: { courseId: string }) {
         <>
           <SearchBar value={keyword} onChangeText={setKeyword} placeholder="Tìm theo tên, mã SV, lớp" />
           {visible.length === 0 ? (
-            <EmptyState compact title="Không tìm thấy sinh viên" description="Thử từ khóa khác." />
+            <EmptyState compact title="Không tìm thấy sinh viên" />
           ) : null}
           <Card padded={false}>
             {visible.map((r, index) => {

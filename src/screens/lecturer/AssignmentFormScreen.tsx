@@ -157,13 +157,12 @@ export function AssignmentFormScreen({ route, navigation }: AppScreenProps<'Assi
           required
           numeric
           keyboardType="decimal-pad"
-          hint="Lớn hơn 0 và không quá 100 (mặc định 10)"
         />
       </Card>
       <Card style={styles.fileCard}>
         <AppText variant="h3">Tệp đề bài (tùy chọn)</AppText>
         {editing && assignment.data?.fileUrl && !file.length ? (
-          <FileTile name="" url={assignment.data.fileUrl} meta="Tệp hiện tại · chọn tệp mới để thay thế" />
+          <FileTile name="" url={assignment.data.fileUrl} meta="Tệp hiện tại" />
         ) : null}
         <FilePickerField files={file} onChange={setFile} rule={FILE_RULES.assignment} label={editing ? 'Chọn tệp thay thế' : 'Chọn tệp'} />
       </Card>

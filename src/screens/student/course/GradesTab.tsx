@@ -1,6 +1,6 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
-import { Award, Info, TriangleAlert } from 'lucide-react-native';
+import { Award, TriangleAlert } from 'lucide-react-native';
 import { AppText } from '../../../components/ui/AppText';
 import { Badge } from '../../../components/ui/Badge';
 import { Callout } from '../../../components/ui/Blocks';
@@ -46,11 +46,7 @@ export function FinalGradeView({ data }: { data: FinalGradeResult }) {
         <Callout tone="danger" icon={TriangleAlert} title="Bị cấm thi">
           Điểm chuyên cần dưới {ATTENDANCE_BAN_THRESHOLD} nên điểm cuối kỳ được tính là 0.
         </Callout>
-      ) : (
-        <Callout tone="info" icon={Info}>
-          Nếu điểm chuyên cần &lt; {ATTENDANCE_BAN_THRESHOLD}, bạn sẽ bị cấm thi (điểm cuối kỳ = 0).
-        </Callout>
-      )}
+      ) : null}
       <Card padded={false}>
         <View style={[styles.row, styles.head]}>
           <AppText variant="captionStrong" secondary style={styles.flex}>
@@ -100,7 +96,6 @@ export function StudentGradesTab({ courseId }: { courseId: string }) {
         compact
         icon={Award}
         title="Chưa có bảng điểm"
-        description="Bảng điểm học phần sẽ hiển thị khi giảng viên bắt đầu nhập điểm."
       />
     );
   }

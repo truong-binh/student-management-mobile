@@ -52,7 +52,6 @@ export function LecturerAssignmentsTab({ courseId }: { courseId: string }) {
           compact
           icon={ClipboardList}
           title="Chưa có bài tập"
-          description="Giao bài tập để sinh viên nộp và được AI chấm điểm."
         />
       ) : (
         <>
@@ -83,7 +82,6 @@ export function LecturerAssignmentsTab({ courseId }: { courseId: string }) {
               compact
               icon={ClipboardList}
               title="Không có bài tập"
-              description="Không có bài tập nào ở trạng thái này."
             />
           ) : null}
         </>
