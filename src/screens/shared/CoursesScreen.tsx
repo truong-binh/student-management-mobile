@@ -98,7 +98,8 @@ export function CoursesScreen() {
           ),
       },
       { text: 'Đóng', style: 'cancel' },
-    ]);
+      // Android chỉ hiện tối đa 3 nút (mất nút "Đóng") → cho chạm ra ngoài để đóng
+    ], { cancelable: true });
   };
 
   const refresh = () => {

@@ -1,14 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { Alert, StyleSheet, View } from 'react-native';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Bot, Clock, MessageSquare, PencilLine, RefreshCw, Send } from 'lucide-react-native';
+import { Bot, Clock, MessageSquare, PencilLine, Send } from 'lucide-react-native';
 import { submissionsApi } from '../../api/assignments';
 import { AIFeedbackView } from '../../components/AIFeedbackView';
 import { SubmissionFiles } from '../../components/FileViews';
 import { AppText } from '../../components/ui/AppText';
 import { Avatar } from '../../components/ui/Avatar';
 import { Badge } from '../../components/ui/Badge';
-import { Callout, InfoRow } from '../../components/ui/Blocks';
+import { InfoRow } from '../../components/ui/Blocks';
 import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
 import { Screen, SectionHeader } from '../../components/ui/Layout';
@@ -117,12 +117,6 @@ export function SubmissionReviewScreen({ route, navigation }: AppScreenProps<'Su
     );
   };
 
-  // Chấm lại bằng AI khi đã có điểm (bản Web cho phép bấm "AI Chấm" ở mọi bài đã nộp)
-  const confirmRegrade = () =>
-    Alert.alert('Chấm lại bằng AI?', 'AI sẽ chấm lại bài này và ghi đè điểm, nhận xét hiện tại.', [
-      { text: 'Hủy', style: 'cancel' },
-      { text: 'Chấm lại', onPress: () => gradeAI.mutate() },
-    ]);
 
   const typedScore = Number(scoreText.replace(',', '.'));
   const typedValid = scoreText.trim() !== '' && !Number.isNaN(typedScore) && typedScore >= 0 && typedScore <= maxScore;
@@ -164,32 +158,19 @@ export function SubmissionReviewScreen({ route, navigation }: AppScreenProps<'Su
           </View>
         </View>
         {graded ? (
-          <View style={styles.actions}>
-            <Button
-              title="Điều chỉnh điểm"
-              icon={PencilLine}
-              variant="outline"
-              style={styles.flex}
-              onPress={() => {
-                setScoreText(String(submission.score ?? ''));
-                setScoreError(undefined);
-                setScoreSheet(true);
-              }}
-            />
-            <Button
-              title={gradeAI.isPending ? 'AI đang chấm…' : 'Chấm lại AI'}
-              icon={RefreshCw}
-              variant="secondary"
-              style={styles.flex}
-              loading={gradeAI.isPending}
-              onPress={confirmRegrade}
-            />
-          </View>
+          // Backend không cho AI chấm lại bài đã có điểm ("Bài nộp này đã được chấm điểm rồi") → chỉ điều chỉnh điểm
+          <Button
+            title="Điều chỉnh điểm"
+            icon={PencilLine}
+            variant="outline"
+            onPress={() => {
+              setScoreText(String(submission.score ?? ''));
+              setScoreError(undefined);
+              setScoreSheet(true);
+            }}
+          />
         ) : (
           <>
-            <Callout tone="info" icon={Bot}>
-              Hệ thống chấm bằng AI dựa trên mô tả bài tập; sau khi AI chấm bạn có thể điều chỉnh điểm.
-            </Callout>
             <Button
               title={gradeAI.isPending ? 'AI đang chấm… (≤ 1 phút)' : 'Chấm bằng AI'}
               icon={Bot}
@@ -202,7 +183,7 @@ export function SubmissionReviewScreen({ route, navigation }: AppScreenProps<'Su
       </Card>
 
       <View style={styles.section}>
-        <SectionHeader title="Tệp bài nộp" subtitle="Chạm để mở/tải về" />
+        <SectionHeader title="Tệp bài nộp" />
         <SubmissionFiles files={submission.files} fileUrl={submission.fileUrl} fileName={submission.fileName} />
       </View>
 
@@ -264,7 +245,7 @@ export function SubmissionReviewScreen({ route, navigation }: AppScreenProps<'Su
         visible={scoreSheet}
         onClose={() => setScoreSheet(false)}
         title="Điều chỉnh điểm"
-        subtitle={`Từ 0 đến ${maxScore}. Sinh viên sẽ nhận được thông báo.`}
+        subtitle={`Từ 0 đến ${maxScore}`}
         footer={<Button title="Lưu điểm" fullWidth loading={adjust.isPending} onPress={submitScore} />}>
         <TextField
           label="Điểm mới"
@@ -300,7 +281,6 @@ export function SubmissionReviewScreen({ route, navigation }: AppScreenProps<'Su
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  actions: { flexDirection: 'row', gap: spacing.sm },
   liveLabel: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, marginTop: spacing.xs },
   studentRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   mt: { marginTop: spacing.md },
