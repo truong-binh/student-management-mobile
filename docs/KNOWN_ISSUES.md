@@ -12,6 +12,7 @@
 | 6 | Không dùng offline | Dữ liệu cache trong bộ nhớ khi app mở; mất mạng thì hiện lỗi + nút Thử lại (không ghi tạm để đồng bộ sau) |
 | 7 | Một số chức năng mới qua tsc/lint, chưa thao tác E2E trên thiết bị | Danh sách ở [TEST_REPORT.md](TEST_REPORT.md) mục 7 |
 | 8 | Không chuyển khu vực Admin, quản lý user, các khối giao diện dữ liệu cứng của Web (lịch tháng giả, "Hoạt động gần đây", thành tích GV…) | Web không có nghiệp vụ/API thật cho các phần này; nhóm route admin có lỗ hổng (mục 3) |
+| 9 | Xem trước PDF cần mạng để tải pdf.js từ CDN (jsDelivr, dự phòng unpkg) | Mất cả hai CDN thì app tự chuyển sang Google Docs Viewer; Google Viewer thỉnh thoảng trả trang trắng → app tự tải lại tối đa 3 lần, sau đó hiện "Thử lại" và "Tải về" |
 
 ## 2. Lỗi Website phát hiện khi audit (chưa sửa ở Web — ngoài phạm vi; Mobile đã làm đúng theo API)
 

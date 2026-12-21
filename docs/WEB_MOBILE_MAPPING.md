@@ -76,7 +76,7 @@ Nguồn: audit Website + Backend ([AUDIT.md](AUDIT.md) mục 5), cập nhật th
 | 67 | SV – Sắp xếp Mới nhất / Gần hạn nhất, trích nhận xét AI trong danh sách bài tập | `User/ClassDetail/AssignmentsTab` | như trên | `StudentCourseScreen` › tab Bài tập | HĐ | ✅ E2E |
 | 68 | SV – Lịch: "Ghi chú" (mô tả bài tập) | `User/Schedule` | như Dashboard | `ScheduleScreen` | HĐ | ✅ E2E |
 | 69 | SV – Trang phúc khảo: tóm tắt nhận xét AI (tối đa 5 lỗi), liên kết bảng điểm học phần | `User/GradeFeedback` | `aiFeedbackData` | `GradeAppealScreen` | HĐ | ✅ E2E |
-| 70 | Xem trước tệp ngay trong ứng dụng (đề bài, tài liệu, đề cương, bài nộp) | modal xem trước (Google Docs viewer) | `fileUrl` | `FilePreviewScreen`: PDF/Word/Excel/PowerPoint qua Google Docs viewer, ảnh, mã nguồn theo dòng; nút tải riêng | HĐ | ✅ E2E |
+| 70 | Xem trước tệp ngay trong ứng dụng (đề bài, tài liệu, đề cương, bài nộp) | modal xem trước (Google Docs viewer) | `fileUrl` | `FilePreviewScreen`: PDF vẽ bằng pdf.js ngay trong app (không phụ thuộc Google); Word/Excel/PowerPoint qua Google Docs viewer, tự tải lại khi viewer trả trang trắng (tối đa 3 lần, rồi hiện Thử lại / Tải về); ảnh; mã nguồn theo dòng; nút tải riêng | HĐ | ✅ E2E |
 | 71 | GV – Tải bài nộp ngay trên từng dòng danh sách | `AssignmentDetail` | `files[].fileUrl` | `AssignmentManageScreen` (nút tải ở mỗi dòng) | HĐ | ✅ E2E |
 | — | Lịch tháng ở Dashboard, "Sắp diễn ra", "Hoạt động gần đây", liên kết nhanh (Phòng học online, Diễn đàn…), thành tích GV, "Thông báo học vụ", niên khóa, "Nhận xét GV" (`submission.feedback` không có trong backend), nút Cài đặt | nhiều trang | không có | **Không chuyển** (không có nghiệp vụ/dữ liệu) | UI | — |
 | — | Khu vực Admin (role/permission) | `layouts/Admin/*` | không có | **Không chuyển** | UI | — |
