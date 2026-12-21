@@ -16,6 +16,53 @@
 <img src="docs/screenshots/08-sv-ket-qua-ai.jpg" width="180"/>
 </p>
 
+## Ảnh màn hình
+
+Chụp trên Android Emulator (Pixel 8, Android 16) với backend Render và [dữ liệu demo tháng 12](docs/DEMO_DATA.md).
+
+**Giảng viên**
+
+<table>
+<tr>
+<td align="center"><img src="docs/screenshots/02-gv-tong-quan.jpg" width="150"/><br/><sub>Tổng quan giảng viên</sub></td>
+<td align="center"><img src="docs/screenshots/14-gv-danh-sach-lop.jpg" width="150"/><br/><sub>Danh sách lớp</sub></td>
+<td align="center"><img src="docs/screenshots/03-gv-chi-tiet-lop.jpg" width="150"/><br/><sub>Chi tiết lớp</sub></td>
+<td align="center"><img src="docs/screenshots/04-gv-import-sinh-vien.jpg" width="150"/><br/><sub>Import sinh viên từ Excel</sub></td>
+<td align="center"><img src="docs/screenshots/15-gv-diem-danh.jpg" width="150"/><br/><sub>Điểm danh theo tuần</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="docs/screenshots/05-gv-quan-ly-bai-tap.jpg" width="150"/><br/><sub>Quản lý bài tập</sub></td>
+<td align="center"><img src="docs/screenshots/16-gv-review-code-ai.jpg" width="150"/><br/><sub>Review code bằng AI</sub></td>
+<td align="center"><img src="docs/screenshots/17-gv-phuc-khao.jpg" width="150"/><br/><sub>Phúc khảo</sub></td>
+<td align="center"><img src="docs/screenshots/18-gv-cau-truc-diem.jpg" width="150"/><br/><sub>Cấu trúc điểm</sub></td>
+<td align="center"><img src="docs/screenshots/10-gv-bang-diem.jpg" width="150"/><br/><sub>Bảng điểm sinh viên</sub></td>
+</tr>
+</table>
+
+**Sinh viên**
+
+<table>
+<tr>
+<td align="center"><img src="docs/screenshots/01-dang-nhap.jpg" width="150"/><br/><sub>Đăng nhập</sub></td>
+<td align="center"><img src="docs/screenshots/06-sv-tong-quan.jpg" width="150"/><br/><sub>Tổng quan sinh viên</sub></td>
+<td align="center"><img src="docs/screenshots/12-sv-lich.jpg" width="150"/><br/><sub>Lịch hạn nộp</sub></td>
+<td align="center"><img src="docs/screenshots/19-sv-chi-tiet-lop.jpg" width="150"/><br/><sub>Chi tiết lớp</sub></td>
+<td align="center"><img src="docs/screenshots/21-sv-bai-tap-lop.jpg" width="150"/><br/><sub>Bài tập của lớp</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="docs/screenshots/07-sv-nop-bai.jpg" width="150"/><br/><sub>Nộp bài</sub></td>
+<td align="center"><img src="docs/screenshots/08-sv-ket-qua-ai.jpg" width="150"/><br/><sub>Kết quả chấm AI</sub></td>
+<td align="center"><img src="docs/screenshots/09-sv-phuc-khao.jpg" width="150"/><br/><sub>Phúc khảo</sub></td>
+<td align="center"><img src="docs/screenshots/20-sv-diem-danh.jpg" width="150"/><br/><sub>Điểm danh</sub></td>
+<td align="center"><img src="docs/screenshots/11-sv-diem-hoc-phan.jpg" width="150"/><br/><sub>Điểm học phần</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="docs/screenshots/22-sv-thong-bao.jpg" width="150"/><br/><sub>Thông báo</sub></td>
+<td align="center"><img src="docs/screenshots/23-sv-xem-de-cuong.jpg" width="150"/><br/><sub>Xem đề cương trong app</sub></td>
+<td align="center"><img src="docs/screenshots/13-sv-ca-nhan-gpa.jpg" width="150"/><br/><sub>Cá nhân & GPA</sub></td>
+</tr>
+</table>
+
 ## Công nghệ
 
 React Native 0.81 (New Architecture, Hermes) · TypeScript · React Navigation 7 (native-stack + bottom-tabs) · TanStack Query 5 · Zustand 5 · Axios · React Hook Form + Zod 4 · react-native-keychain (lưu token an toàn) · AsyncStorage (cấu hình máy chủ) · @react-native-documents/picker · react-native-blob-util · react-native-svg (biểu đồ) · lucide-react-native · Jest.
