@@ -8,7 +8,7 @@
 | 2 | Không có push notification khi app tắt | Backend và Website chưa có (không có Firebase/APNs). App hỏi số thông báo chưa đọc mỗi 30 giây khi đang mở (badge trên tab Thông báo); danh sách thông báo kéo xuống để làm mới |
 | 3 | Xác thực email đăng ký mở trên Website | Link trong email do backend sinh theo `APP_URL_CLIENT` (Web), chưa có App Links/Universal Links. Đặt lại mật khẩu: app có màn dán mã/đường dẫn từ email |
 | 4 | Bản release ký bằng debug keystore | Đủ để cài demo; phát hành Google Play cần keystore riêng — [BUILD_ANDROID.md](BUILD_ANDROID.md) mục 4 |
-| 5 | Backend dùng Render bản Free | App trỏ sẵn `https://student-management-back-end-gfrv.onrender.com`. Server tạm dừng sau 15 phút không dùng → lần gọi đầu chậm 30–60 giây (app chờ tối đa 60 giây). **Kiểm tra trên Render: AI chấm bài đang lỗi 500 "Không gọi được AI để chấm điểm"** — key Groq còn hiệu lực nhưng code đang chạy gọi model `llama-3.3-70b-versatile` đã bị Groq gỡ (`model_not_found`); model `openai/gpt-oss-120b` vẫn chạy. Cần deploy lại Render từ nhánh có bản sửa (`fix/groq-model`). Các chức năng khác trên Render đã kiểm thử đạt — [DEPLOY_BACKEND.md](DEPLOY_BACKEND.md) |
+| 5 | Backend dùng Render bản Free | App trỏ sẵn `https://student-management-back-end-gfrv.onrender.com`. Server tạm dừng sau 15 phút không dùng → lần gọi đầu chậm 30–60 giây (app chờ tối đa 60 giây). Render tự deploy từ nhánh `develop` của repo backend. **Đã merge bản sửa model Groq vào `develop`, Render deploy `359c7d7`; kiểm thử API trên Render đạt 50/51** (AI chấm 3–4 giây; mục duy nhất không đạt là "AI chấm lại bài đã có điểm" — backend cố ý chặn) — [DEPLOY_BACKEND.md](DEPLOY_BACKEND.md) |
 | 6 | Không dùng offline | Dữ liệu cache trong bộ nhớ khi app mở; mất mạng thì hiện lỗi + nút Thử lại (không ghi tạm để đồng bộ sau) |
 | 7 | Một số chức năng mới qua tsc/lint, chưa thao tác E2E trên thiết bị | Danh sách ở [TEST_REPORT.md](TEST_REPORT.md) mục 7 |
 | 8 | Không chuyển khu vực Admin, quản lý user, các khối giao diện dữ liệu cứng của Web (lịch tháng giả, "Hoạt động gần đây", thành tích GV…) | Web không có nghiệp vụ/API thật cho các phần này; nhóm route admin có lỗ hổng (mục 3) |
@@ -32,7 +32,7 @@
 
 | # | Lỗi | Mức độ | Trạng thái |
 |---|---|---|---|
-| 1 | Groq gỡ model `llama-3.3-70b-versatile` → AI chấm bài lỗi 500 (cả Web và Mobile) | **Cao** | **Đã sửa ở nhánh `fix/groq-model`**, chờ review/merge vào `develop` |
+| 1 | Groq gỡ model `llama-3.3-70b-versatile` → AI chấm bài lỗi 500 (cả Web và Mobile) | **Cao** | **Đã sửa**: merge `fix/groq-model` vào `develop`, Render đã deploy |
 | 2 | `PUT /api/users/:id` nhận nguyên `req.body` → GV đổi được `role`/`password`/`email` của người khác | Cao (bảo mật) | Chưa sửa |
 | 3 | `GET /api/users/admin` truyền thẳng `req.query` vào `User.find` (NoSQL injection theo field) | Cao (bảo mật) | Chưa sửa |
 | 4 | `GET /api/users/:id`: ai đăng nhập cũng xem được thông tin người khác | Trung bình | Chưa sửa |
@@ -43,3 +43,4 @@
 | 9 | Rate limit 100 request/phút/IP — nhiều người dùng chung một Wi-Fi (cùng IP công khai) có thể chạm giới hạn | Thấp | App dùng cache để giảm request |
 | 10 | AI không chấm lại được bài đã có điểm (400 "Bài nộp này đã được chấm điểm rồi") — nút "AI Chấm" của Web ở bài đã chấm luôn lỗi | Thấp | Mobile không hiện nút chấm lại; GV dùng "Điều chỉnh điểm" |
 | 11 | Thông báo "Bài tập mới" ghi giờ hạn nộp theo UTC (VD hạn 22:47 hiện "15:47") vì server Render chạy múi giờ UTC | Thấp | Chưa sửa |
+| 12 | AI đôi khi trả JSON hỏng (VD `"line": thirty‑four`) → backend lưu bài **0 điểm** và không cho chấm lại | Trung bình | Bản sửa ở nhánh backend `fix/ai-json-mode` (bật `response_format: json_object`, trả 502 thay vì lưu 0 điểm) — chưa merge. Tạm thời: GV dùng "Điều chỉnh điểm" |

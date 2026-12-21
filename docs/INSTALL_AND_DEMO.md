@@ -33,10 +33,10 @@ Nếu báo `INSTALL_FAILED_UPDATE_INCOMPATIBLE` (đã có bản khác chữ ký)
 
 **Cách dự phòng — backend trên laptop trong mạng LAN** (khi không có Internet):
 
-1. **Backend** trên laptop (dùng nhánh `fix/groq-model` hoặc `develop` đã merge bản sửa — nếu không AI chấm bài sẽ lỗi 500):
+1. **Backend** trên laptop (nhánh `develop` — đã có bản sửa model AI):
    ```bash
    cd student-management-back-end
-   git checkout fix/groq-model
+   git checkout develop && git pull
    npm install
    npm run dev          # chờ dòng "Database connection successful"
    ```
@@ -79,7 +79,7 @@ Nếu báo `INSTALL_FAILED_UPDATE_INCOMPATIBLE` (đã có bản khác chữ ký)
 | Hiện tượng | Xử lý |
 |---|---|
 | "Không kết nối được máy chủ" | Kiểm tra backend còn chạy; điện thoại + laptop cùng Wi-Fi; IP laptop có đổi không (`ipconfig`); thử `/api/docs` trên Chrome điện thoại; tắt VPN |
-| AI chấm bài báo lỗi | Backend chưa dùng nhánh `fix/groq-model`, hoặc hết hạn mức Groq → bỏ qua, GV chấm tay bằng "Sửa điểm" |
+| AI chấm bài báo lỗi | Hết hạn mức Groq trong ngày (key miễn phí) → chờ vài phút rồi chấm lại, hoặc demo bằng các bài đã chấm sẵn |
 | Chọn file không thấy file demo | File phải nằm trong bộ nhớ máy (Tải xuống); đuôi được phép: pdf, doc, docx, txt, md, json, js, ts, tsx, java, c, cpp, py (không nhận .zip) |
 | Sửa điểm thành phần bị khóa | Đúng nghiệp vụ: đã có điểm Cuối kỳ hoặc SV bị cấm thi (chuyên cần < 7) |
 | "Phiên đăng nhập hết hạn" | Đăng nhập lại (token hết hạn sau thời gian cấu hình ở backend) |

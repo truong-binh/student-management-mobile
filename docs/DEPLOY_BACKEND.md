@@ -9,7 +9,7 @@ Groq đã gỡ model `llama-3.3-70b-versatile` mà backend đang dùng → `POST
 - `src/app/services/submission.service.js`: `model: process.env.GROQ_MODEL || 'openai/gpt-oss-120b'`
 - `.env.example`: thêm `GROQ_MODEL=openai/gpt-oss-120b`
 
-Đã kiểm thử: AI chấm bài trả 200, điểm + nhận xét có cấu trúc (xem [TEST_REPORT.md](TEST_REPORT.md)). Cần review rồi merge vào `develop` (tạo Pull Request) trước khi triển khai.
+Đã kiểm thử: AI chấm bài trả 200, điểm + nhận xét có cấu trúc (xem [TEST_REPORT.md](TEST_REPORT.md)). **Đã merge vào `develop`; Render tự deploy từ `develop` (commit `359c7d7`).**
 
 ## 1. Demo trong mạng LAN (không cần triển khai — dùng cho buổi demo)
 
