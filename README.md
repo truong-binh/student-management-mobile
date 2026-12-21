@@ -44,19 +44,20 @@ Chụp trên Android Emulator (Pixel 8, Android 16) với backend Render và [d�
 <table>
 <tr>
 <td align="center"><img src="docs/screenshots/01-dang-nhap.jpg" width="150"/><br/><sub>Đăng nhập</sub></td>
+<td align="center"><img src="docs/screenshots/24-dang-ky.jpg" width="150"/><br/><sub>Đăng ký tài khoản</sub></td>
 <td align="center"><img src="docs/screenshots/06-sv-tong-quan.jpg" width="150"/><br/><sub>Tổng quan sinh viên</sub></td>
 <td align="center"><img src="docs/screenshots/12-sv-lich.jpg" width="150"/><br/><sub>Lịch hạn nộp</sub></td>
 <td align="center"><img src="docs/screenshots/19-sv-chi-tiet-lop.jpg" width="150"/><br/><sub>Chi tiết lớp</sub></td>
-<td align="center"><img src="docs/screenshots/21-sv-bai-tap-lop.jpg" width="150"/><br/><sub>Bài tập của lớp</sub></td>
 </tr>
 <tr>
+<td align="center"><img src="docs/screenshots/21-sv-bai-tap-lop.jpg" width="150"/><br/><sub>Bài tập của lớp</sub></td>
 <td align="center"><img src="docs/screenshots/07-sv-nop-bai.jpg" width="150"/><br/><sub>Nộp bài</sub></td>
 <td align="center"><img src="docs/screenshots/08-sv-ket-qua-ai.jpg" width="150"/><br/><sub>Kết quả chấm AI</sub></td>
 <td align="center"><img src="docs/screenshots/09-sv-phuc-khao.jpg" width="150"/><br/><sub>Phúc khảo</sub></td>
 <td align="center"><img src="docs/screenshots/20-sv-diem-danh.jpg" width="150"/><br/><sub>Điểm danh</sub></td>
-<td align="center"><img src="docs/screenshots/11-sv-diem-hoc-phan.jpg" width="150"/><br/><sub>Điểm học phần</sub></td>
 </tr>
 <tr>
+<td align="center"><img src="docs/screenshots/11-sv-diem-hoc-phan.jpg" width="150"/><br/><sub>Điểm học phần</sub></td>
 <td align="center"><img src="docs/screenshots/22-sv-thong-bao.jpg" width="150"/><br/><sub>Thông báo</sub></td>
 <td align="center"><img src="docs/screenshots/23-sv-xem-de-cuong.jpg" width="150"/><br/><sub>Xem đề cương trong app</sub></td>
 <td align="center"><img src="docs/screenshots/13-sv-ca-nhan-gpa.jpg" width="150"/><br/><sub>Cá nhân & GPA</sub></td>

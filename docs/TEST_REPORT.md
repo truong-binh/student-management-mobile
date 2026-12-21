@@ -21,17 +21,19 @@ Tài khoản thử (đã xóa): 1 giảng viên `B99TEST901`, 2 sinh viên `B99T
 |---|---|
 | `npx tsc --noEmit` | ✅ Không lỗi |
 | `npx eslint .` | ✅ Không lỗi |
-| `npm test` (Jest) | ✅ **7 suite, 79 test — 79 đạt** (3,4 giây) |
+| `npm test` (Jest) | ✅ **9 suite, 104 test — 104 đạt** |
 
 | Suite | Số test | Nội dung |
 |---|---|---|
 | `grade.test.ts` | 26 | Xếp loại điểm hệ 10, GPA hệ 4, điểm chuyên cần (khớp công thức backend), báo cáo GPA theo tín chỉ, chữ viết tắt avatar |
 | `validators.test.ts` | 17 | Schema đăng nhập, đăng ký (email PTIT ↔ mã SV), đặt lại/đổi mật khẩu, lớp học, bài tập (khớp ràng buộc backend) |
-| `date.test.ts` | 11 | Hạn nộp, đếm ngược, thời gian tương đối |
+| `date.test.ts` | 10 | Hạn nộp, đếm ngược, thời gian tương đối |
 | `file.test.ts` | 10 | Sửa tên file tiếng Việt bị multer làm hỏng, giới hạn định dạng/kích thước/số lượng file |
 | `apiClient.test.ts` | 6 | Gắn base URL + token, envelope, lỗi backend, 401 → đăng xuất, lỗi mạng/timeout |
 | `notificationTarget.test.ts` | 5 | Điều hướng từ thông báo theo loại + vai trò |
 | `gradeComponents.test.ts` | 5 | Cấu trúc điểm tổng 100%, bắt buộc Điểm danh + Cuối kỳ |
+| `codeReview.test.ts` | 6 | Mức độ nhận xét AI, đọc số dòng, gom nhận xét theo dòng, chọn file mã nguồn trong bài nộp, làm sạch gợi ý sửa code |
+| `filePreview.test.ts` | 19 | Xem trước tệp: PDF bằng pdf.js (chạy thử script trong trang với DOM giả: vẽ đủ trang, CDN dự phòng, tệp hỏng → chuyển cách xem, tắt `isEvalSupported` chống CVE-2024-4367), Google Docs Viewer tự tải lại khi trang trắng (bỏ qua sự kiện của lần tải cũ), giới hạn số lần, nút Thử lại |
 
 ## 3. Kiểm thử E2E trên emulator với backend thật
 
@@ -90,6 +92,17 @@ Tài khoản thử (đã xóa): 1 giảng viên `B99TEST901`, 2 sinh viên `B99T
 | E2E-27 | Tab Lịch | Hạn nộp trong tháng | Ngày 24/12/2026 có 1 hạn nộp | ✅ |
 | E2E-28 | Danh sách lớp | Lớp + tiến độ nộp bài | `MTEST01`, Học kỳ 1 - 2027, tiến độ | ✅ |
 
+### Xem trước tệp (bản release, backend Render, dữ liệu demo tháng 12)
+
+| ID | Kịch bản | Kết quả mong đợi | Kết quả thực tế | |
+|---|---|---|---|---|
+| PRV-01 | Mở đề cương PDF ngay sau khi xóa cache WebView và mở lại app | Hiện bằng pdf.js | Hiện sau ~5 giây, đủ 2 trang | ✅ |
+| PRV-02 | Mở lại cùng tệp 3–5 lần liên tiếp | Lần nào cũng hiện, không trang trắng | 5/5 lần hiện, ~2,3 giây/lần | ✅ |
+| PRV-03 | Slide PDF khổ ngang, tệp đề bài PDF trong bài tập | Vừa chiều ngang màn hình | Hiện sau 3,3 và 3,7 giây | ✅ |
+| PRV-04 | Tệp Word (`.docx`) qua Google Docs Viewer | Hiện; trang trắng thì tự tải lại | Bản đầu: Google trả trang trắng → app tự tải lại "lần 2/3" → hiện. Sau khi tăng tốc phát hiện: 3/3 lần hiện, 2,6–5,1 giây | ✅ |
+| PRV-05 | Chế độ máy bay + cache trống, mở PDF | Không treo; báo lỗi có Thử lại / Tải về | Màn "Không xem trước được tệp này" sau 2,4 giây | ✅ |
+| PRV-06 | Bật lại mạng, bấm "Thử lại" | PDF hiện | Hiện bằng pdf.js sau 4,1 giây | ✅ |
+
 **Tổng: 28/28 kịch bản E2E đạt** (3 kịch bản E2E-10, E2E-15, E2E-23 chỉ đạt sau khi sửa lỗi — mục 4).
 
 ## 4. Lỗi phát hiện khi kiểm thử và đã sửa
@@ -107,6 +120,9 @@ Tài khoản thử (đã xóa): 1 giảng viên `B99TEST901`, 2 sinh viên `B99T
 | 9 | Hạn nộp bị lặp ("… (… )") | Quản lý bài tập, tab Bài tập SV | `relativeDeadline` chỉ thêm phần tương đối khi ≤ 7 ngày |
 | 10 | Icon "Hạn nộp" dùng sai biểu tượng cúp | Kết quả bài tập | Đổi sang lịch-đồng hồ |
 | 11 | Vẫn cho sửa điểm thành phần khi bảng điểm đã khóa (backend trả 403) | Bảng điểm SV (GV) | Hiện biểu tượng khóa |
+| 12 | Xem trước tệp thỉnh thoảng ra trang trắng ở lần mở đầu (Google Docs Viewer trả rỗng, không báo lỗi) | `FilePreviewScreen` | PDF vẽ bằng pdf.js ngay trong app; định dạng khác qua Google Viewer có tự phát hiện trang trắng và tải lại (tối đa 3 lần), hết lượt thì hiện Thử lại / Tải về |
+| 13 | Nút cố định cuối màn hình (Nộp bài, Lưu, Phúc khảo…) dính sát hai mép màn hình | `Screen` (6 màn) | Đặt nút trong thanh đáy cách hai mép 16dp, chừa vùng thanh điều hướng cử chỉ |
+| 14 | Gợi ý sửa code của AI còn sót dòng `js` đứng riêng (backend xoá dấu ``` khi bóc JSON nhưng giữ tên ngôn ngữ) | Kết quả chấm AI, Review code | `cleanSuggestion` bỏ dòng chỉ có tên ngôn ngữ và dấu ``` còn lại |
 
 ## 5. Kiểm tra bản release APK
 
