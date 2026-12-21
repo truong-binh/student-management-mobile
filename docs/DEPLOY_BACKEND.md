@@ -11,6 +11,8 @@ Groq đã gỡ model `llama-3.3-70b-versatile` mà backend đang dùng → `POST
 
 Đã kiểm thử: AI chấm bài trả 200, điểm + nhận xét có cấu trúc (xem [TEST_REPORT.md](TEST_REPORT.md)). **Đã merge vào `develop`; Render tự deploy từ `develop` (commit `359c7d7`).**
 
+Bản sửa thứ 2 (commit `bbfbaac`, đã merge vào `develop`): `gpt-oss-120b` thỉnh thoảng trả JSON hỏng (số dòng viết bằng chữ) → backend lưu bài **0 điểm** và chặn chấm lại. Sửa: gửi `response_format: { type: 'json_object' }` cho Groq; nếu vẫn không đọc được JSON/điểm thì trả **502** và giữ bài ở trạng thái chưa chấm.
+
 ## 1. Demo trong mạng LAN (không cần triển khai — dùng cho buổi demo)
 
 1. Trên laptop: `cd student-management-back-end && npm install && npm run dev` (cần file `.env`, xem [ENVIRONMENT.md](ENVIRONMENT.md)). Backend lắng nghe `0.0.0.0:5000`.

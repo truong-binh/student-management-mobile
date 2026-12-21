@@ -43,4 +43,4 @@
 | 9 | Rate limit 100 request/phút/IP — nhiều người dùng chung một Wi-Fi (cùng IP công khai) có thể chạm giới hạn | Thấp | App dùng cache để giảm request |
 | 10 | AI không chấm lại được bài đã có điểm (400 "Bài nộp này đã được chấm điểm rồi") — nút "AI Chấm" của Web ở bài đã chấm luôn lỗi | Thấp | Mobile không hiện nút chấm lại; GV dùng "Điều chỉnh điểm" |
 | 11 | Thông báo "Bài tập mới" ghi giờ hạn nộp theo UTC (VD hạn 22:47 hiện "15:47") vì server Render chạy múi giờ UTC | Thấp | Chưa sửa |
-| 12 | AI đôi khi trả JSON hỏng (VD `"line": thirty‑four`) → backend lưu bài **0 điểm** và không cho chấm lại | Trung bình | Bản sửa ở nhánh backend `fix/ai-json-mode` (bật `response_format: json_object`, trả 502 thay vì lưu 0 điểm) — chưa merge. Tạm thời: GV dùng "Điều chỉnh điểm" |
+| 12 | AI đôi khi trả JSON hỏng (VD `"line": thirty‑four`) → backend lưu bài **0 điểm** và không cho chấm lại | Trung bình | **Đã sửa**: commit `bbfbaac` trên `develop`, Render tự deploy — bật `response_format: json_object`; nếu AI vẫn trả sai định dạng thì báo lỗi 502 để GV bấm chấm lại, không lưu 0 điểm |

@@ -22,7 +22,7 @@ flowchart LR
 ```
 
 - **Không có khóa bí mật trong app.** App chỉ biết địa chỉ API; mọi tích hợp (DB, Cloudinary, AI, email) do backend gọi.
-- **Dùng lại 100% backend**: không thêm endpoint mới cho Mobile. Bản sửa duy nhất ở backend (đổi model AI bị Groq gỡ) nằm ở nhánh riêng `fix/groq-model`, cũng sửa luôn cho Website.
+- **Dùng lại 100% backend**: không thêm endpoint mới cho Mobile. Backend chỉ có 2 bản sửa phần AI chấm bài (đổi model bị Groq gỡ; bật JSON mode để không lưu 0 điểm khi AI trả sai định dạng), đã merge vào `develop` và sửa luôn cho Website.
 
 ## 2. Các lớp trong app
 
