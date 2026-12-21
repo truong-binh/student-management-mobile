@@ -1,4 +1,17 @@
-import { groupReviewByLine, pickCodeFile, reviewLine, reviewSeverity } from '../src/utils/codeReview';
+import { cleanSuggestion, groupReviewByLine, pickCodeFile, reviewLine, reviewSeverity } from '../src/utils/codeReview';
+
+describe('cleanSuggestion', () => {
+  it('bỏ dòng tên ngôn ngữ còn sót sau khi backend xoá dấu ```', () => {
+    const raw = ['Thêm expiresIn vào jwt.sign, ví dụ:', 'js', 'function signToken(user) {', '  return jwt.sign(p, S, { expiresIn: "2h" });', '}'];
+    expect(cleanSuggestion(raw.join('\n'))).toBe([raw[0], ...raw.slice(2)].join('\n'));
+  });
+
+  it('bỏ dấu ``` còn nguyên, giữ code và câu chữ bình thường', () => {
+    expect(cleanSuggestion(['Sửa như sau:', '```python', 'print(x)', '```'].join('\n'))).toBe('Sửa như sau:\nprint(x)');
+    expect(cleanSuggestion('Dùng const thay cho var.')).toBe('Dùng const thay cho var.');
+    expect(cleanSuggestion('if (c) {\n  return a;\n}')).toBe('if (c) {\n  return a;\n}');
+  });
+});
 
 describe('reviewSeverity', () => {
   it('nhận diện cảnh báo / gợi ý / lỗi như bản Web', () => {

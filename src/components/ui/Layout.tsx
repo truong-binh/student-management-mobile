@@ -11,7 +11,7 @@ import {
   View,
   ViewStyle,
 } from 'react-native';
-import { Edge, SafeAreaView } from 'react-native-safe-area-context';
+import { Edge, SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { LucideIcon } from 'lucide-react-native';
 import { colors, radius, spacing, TOUCH_MIN } from '../../theme';
 import { AppText } from './AppText';
@@ -25,6 +25,7 @@ interface ScreenProps {
   edges?: Edge[];
   contentStyle?: StyleProp<ViewStyle>;
   keyboard?: boolean;
+  /** Nút hành động cố định ở cuối màn hình — tự đặt trong thanh đáy, cách hai mép màn hình. */
   footer?: React.ReactNode;
   scrollProps?: ScrollViewProps;
 }
@@ -32,6 +33,7 @@ interface ScreenProps {
 /**
  * Khung màn hình: Safe Area, nền, kéo để làm mới, né bàn phím.
  * Màn hình nằm trong Native Stack có header → chỉ cần edges bottom.
+ * Có `footer`: phần đệm dưới đáy (thanh điều hướng cử chỉ) nằm trong thanh đáy để nền trắng kéo liền xuống.
  */
 export function Screen({
   children,
@@ -44,6 +46,12 @@ export function Screen({
   footer,
   scrollProps,
 }: ScreenProps) {
+  const insets = useSafeAreaInsets();
+  const padBottom = edges.includes('bottom');
+  const footerBar = footer ? (
+    <View style={[styles.footer, { paddingBottom: spacing.md + (padBottom ? insets.bottom : 0) }]}>{footer}</View>
+  ) : null;
+  const safeEdges = footer ? edges.filter(edge => edge !== 'bottom') : edges;
   const body = scroll ? (
     <ScrollView
       keyboardShouldPersistTaps="handled"
@@ -61,19 +69,19 @@ export function Screen({
   );
 
   return (
-    <SafeAreaView edges={edges} style={styles.safe}>
+    <SafeAreaView edges={safeEdges} style={styles.safe}>
       {keyboard ? (
         <KeyboardAvoidingView
           style={styles.flex}
           behavior={Platform.OS === 'ios' ? 'padding' : undefined}
           keyboardVerticalOffset={Platform.OS === 'ios' ? 64 : 0}>
           {body}
-          {footer}
+          {footerBar}
         </KeyboardAvoidingView>
       ) : (
         <>
           {body}
-          {footer}
+          {footerBar}
         </>
       )}
     </SafeAreaView>
@@ -174,6 +182,14 @@ const styles = StyleSheet.create({
   safe: { flex: 1 },
   flex: { flex: 1 },
   content: { padding: spacing.lg, paddingBottom: spacing.xxxl, gap: spacing.lg },
+  footer: {
+    paddingHorizontal: spacing.lg,
+    paddingTop: spacing.md,
+    gap: spacing.sm,
+    backgroundColor: colors.surface,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: colors.border,
+  },
   footerBar: {
     paddingHorizontal: spacing.lg,
     paddingVertical: spacing.md,

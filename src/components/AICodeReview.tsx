@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Bot, CircleAlert, CircleX, FileCode, Info, Lightbulb, MessageSquareText } from 'lucide-react-native';
 import { colors, radius, spacing } from '../theme';
 import type { AIErrorItem } from '../types/models';
-import { groupReviewByLine, reviewLine, reviewSeverity, ReviewSeverity } from '../utils/codeReview';
+import { cleanSuggestion, groupReviewByLine, reviewLine, reviewSeverity, ReviewSeverity } from '../utils/codeReview';
 import { AppText } from './ui/AppText';
 import { Badge } from './ui/Badge';
 
@@ -231,7 +231,7 @@ function ReviewComment({ item, fallbackLocation }: { item: AIErrorItem; fallback
                 </AppText>
               </View>
               <AppText style={styles.suggestText} selectable>
-                {item.suggestion}
+                {cleanSuggestion(item.suggestion)}
               </AppText>
             </View>
           ) : null}

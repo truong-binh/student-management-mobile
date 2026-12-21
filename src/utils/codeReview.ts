@@ -92,3 +92,24 @@ export function pickCodeFile(
   }
   return null;
 }
+
+/** Tên ngôn ngữ hay đứng sau dấu ``` trong câu trả lời của AI. */
+const FENCE_LANGS = new Set([
+  'js', 'javascript', 'jsx', 'ts', 'typescript', 'tsx', 'py', 'python', 'java', 'c', 'cpp', 'c++', 'cs', 'csharp',
+  'json', 'bash', 'sh', 'shell', 'html', 'css', 'sql', 'md', 'markdown', 'text', 'txt',
+]);
+
+/**
+ * Làm sạch gợi ý sửa code của AI trước khi hiển thị. Backend xoá mọi dấu ``` khi bóc JSON nên gợi ý
+ * còn sót một dòng chỉ có tên ngôn ngữ (VD "ví dụ:" rồi dòng "js" rồi code); bỏ dòng đó và dấu ``` còn lại.
+ */
+export function cleanSuggestion(text: string): string {
+  return text
+    .split('\n')
+    .filter(line => {
+      const t = line.trim();
+      return !t.startsWith('```') && !FENCE_LANGS.has(t.toLowerCase());
+    })
+    .join('\n')
+    .trim();
+}

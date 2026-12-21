@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { Bot, CircleCheck, Lightbulb, TriangleAlert } from 'lucide-react-native';
 import { colors, radius, spacing } from '../theme';
 import type { AIFeedbackData, SubmissionFile } from '../types/models';
-import { pickCodeFile } from '../utils/codeReview';
+import { cleanSuggestion, pickCodeFile } from '../utils/codeReview';
 import { AICodeReview } from './AICodeReview';
 import { AppText } from './ui/AppText';
 import { Card } from './ui/Card';
@@ -125,7 +125,7 @@ function ErrorList({ errors }: { errors: NonNullable<AIFeedbackData['errors']> }
             <View style={styles.suggest}>
               <Lightbulb size={14} color={colors.info} />
               <AppText variant="caption" color={colors.info} style={styles.flex} selectable>
-                {e.suggestion}
+                {cleanSuggestion(e.suggestion)}
               </AppText>
             </View>
           ) : null}
