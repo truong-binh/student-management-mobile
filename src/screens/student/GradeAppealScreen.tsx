@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Alert, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Bot, MessageSquare, MessageSquareReply, Send, Undo2 } from 'lucide-react-native';
 import { submissionsApi } from '../../api/assignments';
@@ -18,6 +18,7 @@ import { formatDateTime } from '../../utils/date';
 import { formatScore, isGraded } from '../../utils/grade';
 import { reviewLine, reviewSeverity } from '../../utils/codeReview';
 import { toast } from '../../utils/toast';
+import { dialog } from '../../components/ui/Dialogs';
 
 const SEVERITY_TAG = {
   error: { label: 'LỖI', tone: 'danger' },
@@ -192,14 +193,14 @@ export function GradeAppealScreen({ route, navigation }: AppScreenProps<'GradeAp
                 loading={revoke.isPending}
                 style={styles.mt}
                 onPress={() =>
-                  Alert.alert(
-                    'Xác nhận thu hồi yêu cầu',
-                    'Sau khi thu hồi, giảng viên sẽ không còn thấy yêu cầu này trong danh sách chờ xử lý.',
-                    [
-                      { text: 'Hủy', style: 'cancel' },
-                      { text: 'Đồng ý', style: 'destructive', onPress: () => revoke.mutate() },
-                    ],
-                  )
+                  dialog.confirm({
+                    title: 'Thu hồi yêu cầu?',
+                    message: 'Giảng viên sẽ không còn thấy yêu cầu này trong danh sách chờ xử lý.',
+                    icon: Undo2,
+                    destructive: true,
+                    confirmLabel: 'Thu hồi',
+                    onConfirm: () => revoke.mutate(),
+                  })
                 }
               />
             ) : null}

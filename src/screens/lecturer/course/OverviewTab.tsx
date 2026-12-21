@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
-import { Alert, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { FilePlus2, FileUp, Megaphone, Upload } from 'lucide-react-native';
+import { FilePlus2, FileUp, Megaphone, Pencil, Trash2, Upload } from 'lucide-react-native';
 import { coursesApi } from '../../../api/courses';
 import { AnnouncementPreview, MaterialsBlock, SyllabusBlock, useCourseResources } from '../../../components/course/CourseResources';
 import { FilePickerField } from '../../../components/FileViews';
@@ -16,6 +16,7 @@ import { spacing } from '../../../theme';
 import type { Material, PickedFile } from '../../../types/models';
 import { FILE_RULES } from '../../../utils/file';
 import { toast } from '../../../utils/toast';
+import { dialog } from '../../../components/ui/Dialogs';
 
 type SheetState =
   | { kind: 'none' }
@@ -86,41 +87,52 @@ export function LecturerOverviewTab({ courseId }: { courseId: string }) {
   });
 
   const materialOptions = (material: Material) => {
-    Alert.alert(material.title, undefined, [
-      {
-        text: 'Đổi tên',
-        onPress: () => {
-          setTitle(material.title);
-          setSheet({ kind: 'rename', material });
+    dialog.actions({
+      title: material.title,
+      actions: [
+        {
+          label: 'Đổi tên',
+          icon: Pencil,
+          onPress: () => {
+            setTitle(material.title);
+            setSheet({ kind: 'rename', material });
+          },
         },
-      },
-      {
-        text: 'Xóa',
-        style: 'destructive',
-        onPress: () =>
-          Alert.alert('Xóa tài liệu?', `"${material.title}" sẽ bị xóa khỏi lớp.`, [
-            { text: 'Hủy', style: 'cancel' },
-            { text: 'Xóa', style: 'destructive', onPress: () => deleteMaterial.mutate(material) },
-          ]),
-      },
-      { text: 'Đóng', style: 'cancel' },
-    ]);
+        {
+          label: 'Xóa tài liệu',
+          icon: Trash2,
+          destructive: true,
+          onPress: () =>
+            dialog.confirm({
+              title: 'Xóa tài liệu?',
+              message: `"${material.title}" sẽ bị xóa khỏi lớp.`,
+              destructive: true,
+              onConfirm: () => deleteMaterial.mutate(material),
+            }),
+        },
+      ],
+    });
   };
 
   const syllabusOptions = () => {
-    Alert.alert('Đề cương học phần', undefined, [
-      { text: 'Thay đề cương mới', onPress: () => setSheet({ kind: 'syllabus', replace: true }) },
-      {
-        text: 'Xóa đề cương',
-        style: 'destructive',
-        onPress: () =>
-          Alert.alert('Xóa đề cương?', 'Sinh viên sẽ không còn xem được đề cương này.', [
-            { text: 'Hủy', style: 'cancel' },
-            { text: 'Xóa', style: 'destructive', onPress: () => deleteSyllabus.mutate() },
-          ]),
-      },
-      { text: 'Đóng', style: 'cancel' },
-    ]);
+    dialog.actions({
+      title: 'Đề cương học phần',
+      actions: [
+        { label: 'Thay đề cương mới', icon: Upload, onPress: () => setSheet({ kind: 'syllabus', replace: true }) },
+        {
+          label: 'Xóa đề cương',
+          icon: Trash2,
+          destructive: true,
+          onPress: () =>
+            dialog.confirm({
+              title: 'Xóa đề cương?',
+              message: 'Sinh viên sẽ không còn xem được đề cương này.',
+              destructive: true,
+              onConfirm: () => deleteSyllabus.mutate(),
+            }),
+        },
+      ],
+    });
   };
 
   const busy = uploadMaterials.isPending || uploadSyllabus.isPending || renameMaterial.isPending;

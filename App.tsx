@@ -13,6 +13,7 @@ import { RootNavigator } from './src/navigation/RootNavigator';
 import { useAuthStore } from './src/store/authStore';
 import { colors } from './src/theme';
 import { toastConfig } from './src/components/ToastConfig';
+import { DialogHost } from './src/components/ui/Dialogs';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -72,6 +73,7 @@ export default function App() {
       <QueryClientProvider client={queryClient}>
         <StatusBar barStyle="dark-content" backgroundColor={colors.background} />
         <NavigationContainer theme={navigationTheme}>{configReady ? <RootNavigator /> : null}</NavigationContainer>
+        <DialogHost />
         <Toast config={toastConfig} topOffset={56} />
       </QueryClientProvider>
     </SafeAreaProvider>

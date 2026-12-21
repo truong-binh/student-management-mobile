@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
-import { Alert, Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Clock, Download, MessageSquareReply, SquarePen, Trash2, Trophy, UserX, Users } from 'lucide-react-native';
+import { Clock, Download, Eye, MessageSquareReply, SquarePen, Trash2, Trophy, Users, UserX } from 'lucide-react-native';
 import { assignmentsApi, submissionsApi } from '../../api/assignments';
 import { FileTile } from '../../components/FileViews';
 import { AppText } from '../../components/ui/AppText';
@@ -24,6 +24,7 @@ import { studentOf } from '../../utils/entity';
 import { formatScore, isGraded } from '../../utils/grade';
 import { normalizeSearch } from '../../utils/text';
 import { toast } from '../../utils/toast';
+import { dialog } from '../../components/ui/Dialogs';
 
 type View_ = 'submitted' | 'missing' | 'appeals';
 
@@ -85,10 +86,12 @@ export function AssignmentManageScreen({ route, navigation }: AppScreenProps<'As
   const relative = relativeDeadline(a.dueDate);
 
   const confirmDelete = () =>
-    Alert.alert('Xóa bài tập?', `"${a.title}" và toàn bộ bài nộp liên quan có thể bị ảnh hưởng. Không thể hoàn tác.`, [
-      { text: 'Hủy', style: 'cancel' },
-      { text: 'Xóa', style: 'destructive', onPress: () => remove.mutate() },
-    ]);
+    dialog.confirm({
+      title: 'Xóa bài tập?',
+      message: `"${a.title}" và toàn bộ bài nộp liên quan có thể bị ảnh hưởng. Không thể hoàn tác.`,
+      destructive: true,
+      onConfirm: () => remove.mutate(),
+    });
 
   return (
     <Screen
@@ -256,15 +259,14 @@ function downloadSubmission(s: Submission, showAll: () => void) {
     open(files[0].fileUrl);
     return;
   }
-  // Android chỉ hiện tối đa 3 nút trong hộp thoại → nhiều tệp thì mở trang bài nộp để chọn
-  const buttons =
-    files.length === 2
-      ? files.map((f, i) => ({ text: f.fileName || `Tệp ${i + 1}`, onPress: () => open(f.fileUrl) }))
-      : [
-          { text: files[0].fileName || 'Tệp 1', onPress: () => open(files[0].fileUrl) },
-          { text: `Xem cả ${files.length} tệp`, onPress: showAll },
-        ];
-  Alert.alert('Chọn tệp để tải', undefined, [...buttons, { text: 'Hủy', style: 'cancel' as const }]);
+  dialog.actions({
+    title: 'Chọn tệp để tải',
+    subtitle: `${files.length} tệp`,
+    actions: [
+      ...files.map((f, i) => ({ label: f.fileName || `Tệp ${i + 1}`, icon: Download, onPress: () => open(f.fileUrl) })),
+      { label: 'Xem bài nộp', icon: Eye, onPress: showAll },
+    ],
+  });
 }
 
 const styles = StyleSheet.create({

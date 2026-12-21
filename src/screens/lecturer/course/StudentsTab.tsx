@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { Alert, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { ChevronLeft, ChevronRight, Download, FileSpreadsheet, IdCard, Trash2, UserPlus, Users } from 'lucide-react-native';
+import { ChevronLeft, ChevronRight, Download, FileSpreadsheet, IdCard, Trash2, UserMinus, UserPlus, Users } from 'lucide-react-native';
 import { coursesApi } from '../../../api/courses';
 import { FilePickerField } from '../../../components/FileViews';
 import { AppText } from '../../../components/ui/AppText';
@@ -22,6 +22,7 @@ import { formatDate } from '../../../utils/date';
 import { FILE_RULES, sanitizeFileName } from '../../../utils/file';
 import { toast } from '../../../utils/toast';
 import { USER_CODE_REGEX } from '../../../validators';
+import { dialog } from '../../../components/ui/Dialogs';
 
 const PAGE_SIZE = 20;
 
@@ -120,10 +121,13 @@ export function LecturerStudentsTab({ courseId, courseCode }: { courseId: string
   };
 
   const confirmRemove = (e: Enrollment) => {
-    Alert.alert('Xóa sinh viên khỏi lớp?', `${e.student.fullName ?? ''} (${e.student.userCode ?? ''})`, [
-      { text: 'Hủy', style: 'cancel' },
-      { text: 'Xóa', style: 'destructive', onPress: () => remove.mutate(e.student._id) },
-    ]);
+    dialog.confirm({
+      title: 'Xóa sinh viên khỏi lớp?',
+      message: `${e.student.fullName ?? ''} (${e.student.userCode ?? ''})`,
+      icon: UserMinus,
+      destructive: true,
+      onConfirm: () => remove.mutate(e.student._id),
+    });
   };
 
   return (

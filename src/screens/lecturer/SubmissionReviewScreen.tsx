@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Alert, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Bot, Clock, MessageSquare, PencilLine, Send } from 'lucide-react-native';
 import { submissionsApi } from '../../api/assignments';
@@ -23,6 +23,7 @@ import { formatDateTime } from '../../utils/date';
 import { assignmentOf, idOf, studentOf } from '../../utils/entity';
 import { formatScore, isGraded, scoreLabel } from '../../utils/grade';
 import { toast } from '../../utils/toast';
+import { dialog } from '../../components/ui/Dialogs';
 
 export function SubmissionReviewScreen({ route, navigation }: AppScreenProps<'SubmissionReview'>) {
   const { submissionId } = route.params;
@@ -107,14 +108,13 @@ export function SubmissionReviewScreen({ route, navigation }: AppScreenProps<'Su
       return;
     }
     setScoreError(undefined);
-    Alert.alert(
-      'Xác nhận cập nhật điểm',
-      `${formatScore(submission.score)} → ${formatScore(value)} (${scoreLabel(value).label}). Sinh viên sẽ nhận được thông báo.`,
-      [
-        { text: 'Hủy', style: 'cancel' },
-        { text: 'Cập nhật', onPress: () => adjust.mutate(value) },
-      ],
-    );
+    dialog.confirm({
+      title: 'Cập nhật điểm?',
+      message: `${formatScore(submission.score)} → ${formatScore(value)} (${scoreLabel(value).label}). Sinh viên sẽ nhận được thông báo.`,
+      icon: PencilLine,
+      confirmLabel: 'Cập nhật',
+      onConfirm: () => adjust.mutate(value),
+    });
   };
 
 

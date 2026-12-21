@@ -1,10 +1,10 @@
 import React, { useMemo, useState } from 'react';
-import { Alert, FlatList, RefreshControl, StyleSheet, View } from 'react-native';
+import { FlatList, RefreshControl, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { BookOpen, EllipsisVertical, Plus } from 'lucide-react-native';
+import { BookOpen, EllipsisVertical, Pencil, Plus, SlidersHorizontal, Trash2 } from 'lucide-react-native';
 import { coursesApi } from '../../api/courses';
 import { CourseCard } from '../../components/CourseCard';
 import { AppText } from '../../components/ui/AppText';
@@ -21,6 +21,7 @@ import { idOf } from '../../utils/entity';
 import { semesterSortKey } from '../../utils/grade';
 import { toast } from '../../utils/toast';
 import { normalizeSearch } from '../../utils/text';
+import { dialog } from '../../components/ui/Dialogs';
 
 type Nav = NativeStackNavigationProp<AppStackParamList>;
 
@@ -81,25 +82,26 @@ export function CoursesScreen() {
   });
 
   const openOptions = (course: Course) => {
-    Alert.alert(course.courseName, course.courseCode, [
-      { text: 'Sửa thông tin', onPress: () => navigation.navigate('CourseForm', { courseId: course._id }) },
-      { text: 'Cấu trúc điểm', onPress: () => navigation.navigate('GradeConfig', { courseId: course._id }) },
-      {
-        text: 'Xóa lớp',
-        style: 'destructive',
-        onPress: () =>
-          Alert.alert(
-            'Xóa lớp học phần?',
-            `"${course.courseName}" sẽ bị xóa vĩnh viễn. Thao tác không thể hoàn tác.`,
-            [
-              { text: 'Hủy', style: 'cancel' },
-              { text: 'Xóa', style: 'destructive', onPress: () => remove.mutate(course._id) },
-            ],
-          ),
-      },
-      { text: 'Đóng', style: 'cancel' },
-      // Android chỉ hiện tối đa 3 nút (mất nút "Đóng") → cho chạm ra ngoài để đóng
-    ], { cancelable: true });
+    dialog.actions({
+      title: course.courseName,
+      subtitle: course.courseCode,
+      actions: [
+        { label: 'Sửa thông tin', icon: Pencil, onPress: () => navigation.navigate('CourseForm', { courseId: course._id }) },
+        { label: 'Cấu trúc điểm', icon: SlidersHorizontal, onPress: () => navigation.navigate('GradeConfig', { courseId: course._id }) },
+        {
+          label: 'Xóa lớp',
+          icon: Trash2,
+          destructive: true,
+          onPress: () =>
+            dialog.confirm({
+              title: 'Xóa lớp học phần?',
+              message: `"${course.courseName}" sẽ bị xóa vĩnh viễn. Thao tác không thể hoàn tác.`,
+              destructive: true,
+              onConfirm: () => remove.mutate(course._id),
+            }),
+        },
+      ],
+    });
   };
 
   const refresh = () => {

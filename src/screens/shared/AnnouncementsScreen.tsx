@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Alert, FlatList, RefreshControl, StyleSheet, View } from 'react-native';
+import { FlatList, RefreshControl, StyleSheet, View } from 'react-native';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Megaphone, Send, Trash2 } from 'lucide-react-native';
 import { coursesApi } from '../../api/courses';
@@ -19,6 +19,7 @@ import type { Announcement } from '../../types/models';
 import { formatDateTime, formatRelative } from '../../utils/date';
 import { lecturerName } from '../../utils/entity';
 import { toast } from '../../utils/toast';
+import { dialog } from '../../components/ui/Dialogs';
 
 function authorName(a: Announcement, fallback: string) {
   if (a.createdBy && typeof a.createdBy === 'object') {
@@ -132,10 +133,12 @@ export function AnnouncementsScreen({ route, navigation }: AppScreenProps<'Annou
                   label="Xóa thông báo"
                   color={colors.danger}
                   onPress={() =>
-                    Alert.alert('Xóa thông báo?', 'Thông báo sẽ bị xóa khỏi lớp.', [
-                      { text: 'Hủy', style: 'cancel' },
-                      { text: 'Xóa', style: 'destructive', onPress: () => remove.mutate(item._id) },
-                    ])
+                    dialog.confirm({
+                      title: 'Xóa thông báo?',
+                      message: 'Thông báo sẽ bị xóa khỏi lớp.',
+                      destructive: true,
+                      onConfirm: () => remove.mutate(item._id),
+                    })
                   }
                 />
               ) : null}

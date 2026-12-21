@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ActivityIndicator, Alert, FlatList, Pressable, RefreshControl, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, FlatList, Pressable, RefreshControl, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useInfiniteQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useNavigation } from '@react-navigation/native';
@@ -20,6 +20,7 @@ import { colors, radius, spacing } from '../../theme';
 import type { AppNotification } from '../../types/models';
 import { formatRelative } from '../../utils/date';
 import { toast } from '../../utils/toast';
+import { dialog } from '../../components/ui/Dialogs';
 
 const PAGE_SIZE = 15;
 type Filter = 'all' | 'unread';
@@ -89,10 +90,12 @@ export function NotificationsScreen() {
   };
 
   const confirmDelete = (item: AppNotification) => {
-    Alert.alert('Xóa thông báo?', item.title, [
-      { text: 'Hủy', style: 'cancel' },
-      { text: 'Xóa', style: 'destructive', onPress: () => remove.mutate(item._id) },
-    ]);
+    dialog.confirm({
+      title: 'Xóa thông báo?',
+      message: item.title,
+      destructive: true,
+      onConfirm: () => remove.mutate(item._id),
+    });
   };
 
   return (

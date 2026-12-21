@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { Alert, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -30,6 +30,7 @@ import { useAuthStore } from '../../store/authStore';
 import { colors, spacing } from '../../theme';
 import { formatDate } from '../../utils/date';
 import { computeGpaReport, gpaRank, shortSemester } from '../../utils/grade';
+import { dialog } from '../../components/ui/Dialogs';
 
 type Nav = NativeStackNavigationProp<AppStackParamList>;
 
@@ -169,10 +170,14 @@ export function AccountScreen() {
   const profile = profileQuery.data;
 
   const confirmSignOut = () => {
-    Alert.alert('Đăng xuất?', 'Bạn sẽ cần đăng nhập lại để tiếp tục sử dụng.', [
-      { text: 'Hủy', style: 'cancel' },
-      { text: 'Đăng xuất', style: 'destructive', onPress: () => signOut() },
-    ]);
+    dialog.confirm({
+      title: 'Đăng xuất?',
+      message: 'Bạn sẽ cần đăng nhập lại để tiếp tục sử dụng.',
+      icon: LogOut,
+      destructive: true,
+      confirmLabel: 'Đăng xuất',
+      onConfirm: () => signOut(),
+    });
   };
 
   return (
